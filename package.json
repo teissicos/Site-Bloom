@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "node --test tests/audit.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
