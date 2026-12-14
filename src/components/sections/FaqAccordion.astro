@@ -1,0 +1,93 @@
+---
+interface FaqItem {
+  id: string;
+  point: string;
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: FaqItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="rounded-[1.75rem] bg-blanc border border-filet overflow-hidden divide-y divide-filet" data-faq-root>
+  {items.map((item, idx) => (
+    <div class="faq-entry" data-faq-item data-open={idx === 0 ? 'true' : 'false'}>
+      <button
+        type="button"
+        class="w-full px-6 py-6 sm:px-8 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-papier/50 transition-colors"
+        aria-expanded={idx === 0 ? 'true' : 'false'}
+        aria-controls={`faq-panel-${item.id}`}
+        data-faq-trigger
+      >
+        <div class="space-y-1">
+          <span class="block text-xs font-semibold uppercase tracking-[0.12em] text-emeraude">
+            {item.point}
+          </span>
+          <span class="block font-serif text-2xl sm:text-[1.65rem] font-semibold text-cerise leading-snug">
+            {item.question}
+          </span>
+        </div>
+        <svg
+          class:list={[
+            'w-5 h-5 shrink-0 text-cerise transition-transform duration-200',
+            idx === 0 ? 'rotate-180' : '',
+          ]}
+          data-faq-chevron
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <div
+        id={`faq-panel-${item.id}`}
+        class:list={['px-6 pb-6 sm:px-8 text-[15px] text-encre-corps leading-relaxed max-w-3xl', idx === 0 ? '' : 'hidden']}
+        data-faq-panel
+      >
+        {item.answer}
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  function initFaqAccordions() {
+    document.querySelectorAll('[data-faq-root]').forEach((root) => {
+      const items = Array.from(root.querySelectorAll<HTMLElement>('[data-faq-item]'));
+      items.forEach((item) => {
+        const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+        const panel = item.querySelector<HTMLElement>('[data-faq-panel]');
+        const chevron = item.querySelector<SVGElement>('[data-faq-chevron]');
+        if (!trigger || !panel) return;
+
+        trigger.onclick = () => {
+          const isOpen = item.dataset.open === 'true';
+          items.forEach((other) => {
+            other.dataset.open = 'false';
+            other.querySelector('[data-faq-trigger]')?.setAttribute('aria-expanded', 'false');
+            other.querySelector('[data-faq-panel]')?.classList.add('hidden');
+            other.querySelector('[data-faq-chevron]')?.classList.remove('rotate-180');
+          });
+          if (!isOpen) {
+            item.dataset.open = 'true';
+            trigger.setAttribute('aria-expanded', 'true');
+            panel.classList.remove('hidden');
+            chevron?.classList.add('rotate-180');
+          }
+        };
+      });
+    });
+  }
+
+  initFaqAccordions();
+  document.addEventListener('astro:page-load', initFaqAccordions);
+</script>

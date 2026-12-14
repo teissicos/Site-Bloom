@@ -1,101 +1,129 @@
 ---
 import BloomLogo from '../brand/BloomLogo.astro';
 import Button from '../ui/Button.astro';
-import { getDictionary, type Locale } from '../../i18n';
+import { SITE_META } from '../../data/brand';
+import type { Locale } from '../../i18n';
 
 interface Props {
   lang?: Locale;
   showProgress?: boolean;
 }
 
-const { lang = 'fr', showProgress = true } = Astro.props;
-const t = getDictionary(lang);
+const { showProgress = true } = Astro.props;
 const pathname = Astro.url.pathname;
 
 const navItems = [
-  { href: '/#methode-ctb', label: t.nav.method, match: '/#methode-ctb' },
-  { href: '/etudes-de-cas', label: t.nav.caseStudies, match: '/etudes-de-cas' },
-  { href: '/blog', label: t.nav.blog, match: '/blog' },
-  { href: '/design-system', label: t.nav.designSystem, match: '/design-system' },
+  { href: '/your-business', label: 'Your Business', bar: 'bg-emeraude' },
+  { href: '/yourself', label: 'Yourself', bar: 'bg-cerise' },
+  { href: '/methode', label: 'La méthode', bar: 'bg-cerise' },
+  { href: '/etudes-de-cas', label: 'Études de cas', bar: 'bg-emeraude' },
+  { href: '/a-propos', label: 'À propos', bar: 'bg-cerise' },
+  { href: '/blog', label: 'BLOOM LE CLUB', bar: 'bg-framboise' },
 ];
 
-const isActive = (match: string) =>
-  match.startsWith('/#') ? false : pathname === match || pathname.startsWith(`${match}/`);
+const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 ---
 
-<header class="sticky top-0 z-50 bg-papier/95 backdrop-blur-sm border-b border-filet">
-  <div class="max-w-[1180px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+<header class="sticky top-0 z-50 bg-papier/92 backdrop-blur-md border-b border-filet">
+  <div class="max-w-[1220px] mx-auto px-5 sm:px-8 h-[70px] md:h-[74px] flex items-center justify-between gap-6">
+    <!-- Zone 1 : Signature wordmark -->
     <a
       href="/"
       class="whitespace-nowrap shrink-0 flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cerise"
-      aria-label="BLOOM — Accueil"
+      aria-label="BLOOM — Retour à l'accueil"
     >
       <BloomLogo
         inkColor="#720D35"
-        oliveColor="#D42F70"
+        oliveColor="#00745F"
         bgColor="#F9F6F9"
         withBaseline={false}
-        class="w-[96px] h-auto"
+        class="w-[98px] h-auto"
       />
     </a>
 
-    <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-7 text-sm font-medium text-encre-douce">
+    <!-- Zone 2 : Navigation principale avec underline animé scaleX -->
+    <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium text-encre">
       {navItems.map((item) => {
-        const active = isActive(item.match);
+        const active = isActive(item.href);
         return (
           <a
             href={item.href}
             aria-current={active ? 'page' : undefined}
             class:list={[
-              'whitespace-nowrap shrink-0 py-1 border-b transition-colors duration-150',
-              active
-                ? 'text-cerise border-cerise'
-                : 'border-transparent hover:text-cerise hover:border-cerise/40',
+              'group relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150',
+              active ? 'text-cerise font-semibold' : 'text-encre-douce hover:text-cerise',
             ]}
           >
             {item.label}
+            <span
+              class:list={[
+                'absolute left-0 right-0 -bottom-0.5 h-[1.5px] origin-left transition-transform duration-200',
+                item.bar,
+                active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
+              ]}
+              aria-hidden="true"
+            />
           </a>
         );
       })}
     </nav>
 
+    <!-- Zone 3 : CTA principal + menu mobile -->
     <div class="flex items-center gap-3 shrink-0">
-      <Button href="/#contact" variant="primary" size="sm">
-        {t.nav.cta}
+      <Button href="/contact#booking" variant="primary" size="md" class="hidden sm:inline-flex">
+        Prendre rendez-vous
       </Button>
 
       <button
         id="bloom-mobile-menu-btn"
         type="button"
-        class="md:hidden p-2 text-cerise hover:bg-papier-alt transition-colors cursor-pointer"
-        aria-label={t.nav.openMenu}
+        class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-filet text-cerise hover:bg-papier-alt transition-colors cursor-pointer"
+        aria-label="Ouvrir le menu"
         aria-expanded="false"
         aria-controls="bloom-mobile-menu"
       >
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="square" />
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
         </svg>
       </button>
     </div>
   </div>
 
+  <!-- Mobile Drawer -->
   <nav
     id="bloom-mobile-menu"
     aria-label="Navigation mobile"
     hidden
-    class="md:hidden bg-papier border-t border-filet px-6 py-4 flex flex-col gap-1"
+    class="lg:hidden bg-blanc border-t border-filet px-6 py-6 flex flex-col gap-1"
   >
+    <a
+      href="/"
+      class:list={[
+        'py-2.5 font-serif text-xl font-semibold',
+        pathname === '/' ? 'text-cerise' : 'text-encre',
+      ]}
+    >
+      Accueil
+    </a>
     {navItems.map((item) => (
       <a
         href={item.href}
         class:list={[
-          'py-2.5 text-sm font-medium border-b border-filet/60 last:border-b-0',
-          isActive(item.match) ? 'text-cerise' : 'text-encre-douce',
+          'py-2.5 font-serif text-xl font-semibold',
+          isActive(item.href) ? 'text-cerise' : 'text-encre',
         ]}
       >
         {item.label}
       </a>
     ))}
+    <div class="mt-4 pt-4 border-t border-filet space-y-3">
+      <Button href="/contact#booking" variant="primary" size="md" class="w-full">
+        Prendre rendez-vous
+      </Button>
+      <p class="text-xs text-center text-encre-meta">{SITE_META.reassurance}</p>
+    </div>
   </nav>
 
   {showProgress && (

@@ -1,8 +1,9 @@
 ---
 interface Props {
   href?: string;
-  surface?: 'blanc' | 'papier';
+  surface?: 'blanc' | 'papier' | 'emeraude-soft' | 'cerise-soft' | 'citron-soft';
   padding?: 'sm' | 'md' | 'lg' | 'none';
+  hover?: boolean;
   class?: string;
 }
 
@@ -10,21 +11,30 @@ const {
   href,
   surface = 'blanc',
   padding = 'md',
+  hover = Boolean(href),
   class: className = '',
 } = Astro.props;
+
+const surfaceClasses = {
+  blanc: 'bg-blanc border-filet',
+  papier: 'bg-papier border-filet',
+  'emeraude-soft': 'bg-emeraude-soft border-emeraude/15',
+  'cerise-soft': 'bg-cerise-soft border-cerise/15',
+  'citron-soft': 'bg-citron-soft border-cerise/15',
+};
 
 const paddingClasses = {
   none: '',
   sm: 'p-5',
   md: 'p-7',
-  lg: 'p-8 md:p-10',
+  lg: 'p-8 md:p-9',
 };
 
 const baseClasses = [
-  'border border-filet flex flex-col transition-colors duration-200',
-  surface === 'blanc' ? 'bg-blanc' : 'bg-papier',
+  'rounded-3xl border flex flex-col transition-all duration-200',
+  surfaceClasses[surface],
   paddingClasses[padding],
-  href ? 'group hover:border-cerise/60' : '',
+  hover ? 'group hover:-translate-y-0.5 hover:border-cerise/40' : '',
   className,
 ];
 ---

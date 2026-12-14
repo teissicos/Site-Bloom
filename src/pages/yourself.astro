@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import FruitMark from '../components/brand/FruitMark.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import { SITE_META } from '../data/brand';
+
+const breadcrumbs = [
+  { name: 'Accueil', url: '/' },
+  { name: 'Yourself', url: '/yourself' },
+];
+
+const personalBrandingCards = [
+  ['Forces & singularité', 'Nommer vos compétences clés et ce qui vous distingue.'],
+  ['Valeurs & positionnement', 'Clarifier vos messages et la place que vous souhaitez occuper.'],
+  ['Récit professionnel', 'Un discours juste, crédible et fluide en toute situation.'],
+  ['Posture & incarnation', 'Rayonner avec naturel, sans surjouer ni vous dénaturer.'],
+] as const;
+
+const posturePillars = [
+  'Connaissance de soi',
+  'Légitimité & croyances limitantes',
+  'Prise de décision claire',
+  'Confiance & passage à l’action',
+];
+---
+
+<BaseLayout
+  title={`Yourself — Personal Branding & Posture dirigeant · ${SITE_META.brandName}`}
+  description="Valorisez votre parcours, clarifiez votre identité professionnelle et affirmez votre posture de dirigeant sans vous dénaturer."
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Hero Univers Cherry (Cerise noire Deep Winter) -->
+  <section class="relative overflow-hidden bg-cerise text-papier py-14 md:py-20 border-b border-filet">
+    <div class="pattern-stripes-cerise pointer-events-none absolute top-0 right-0 bottom-0 w-44 opacity-75" aria-hidden="true" />
+    <Container class="relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-8 space-y-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-rose-givre">
+            YOURSELF · CHERRY · L’ENVIE D’OSER
+          </p>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold leading-[1.06] text-papier">
+            Et si vous preniez pleinement conscience de ce qui vous rend unique ?
+          </h1>
+          <p class="text-base sm:text-lg text-rose-givre/92 leading-relaxed max-w-xl">
+            Vous n’avez pas besoin de devenir quelqu’un d’autre pour aller plus loin : valorisez
+            pleinement votre parcours et votre posture.
+          </p>
+          <div class="pt-3 space-y-2.5">
+            <Button href="/contact#booking" variant="citron" size="lg">
+              Réserver un échange en visio →
+            </Button>
+            <p class="text-xs font-medium text-rose-givre/85">{SITE_META.reassurance}</p>
+          </div>
+        </div>
+        <div class="lg:col-span-4 flex flex-col items-start gap-3">
+          <FruitMark
+            variant="cherry"
+            cherryColor="#EBC7DE"
+            bgColor="#720D35"
+            class="w-24 h-auto"
+            decorative={true}
+          />
+          <span class="font-script text-3xl text-citron-givre">
+            Révélez ce qui vous rend unique.
+          </span>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 01 · Personal Branding Super-Card 5/7 + Bento 2x2 -->
+  <section class="py-18 md:py-24 bg-papier">
+    <Container>
+      <div class="rounded-[2rem] bg-blanc border border-filet p-7 sm:p-10 lg:p-12" data-reveal>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="space-y-1">
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cerise">
+                01 · PERSONAL BRANDING
+              </p>
+              <p class="text-xs font-medium tracking-[0.14em] text-encre-meta">
+                REVEAL WHAT MAKES YOU, YOU.
+              </p>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold leading-[1.12] text-encre">
+              De votre expertise à votre signature.
+            </h2>
+            <p class="text-base text-encre-corps leading-relaxed">
+              Bien au-delà des réseaux sociaux : un travail individuel structuré pour bâtir votre
+              marque personnelle avec justesse et cohérence.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {personalBrandingCards.map(([title, desc]) => (
+              <div class="rounded-2xl bg-cerise-soft border border-cerise/15 p-6 space-y-2">
+                <h3 class="font-sans text-base font-semibold text-cerise">{title}</h3>
+                <p class="text-sm text-encre-corps leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 02 · Posture & Coaching + Cadre clair -->
+  <section class="py-18 md:py-24 bg-blanc border-y border-filet">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start" data-reveal>
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cerise">
+            02 · POSTURE &amp; COACHING
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold leading-[1.12] text-encre">
+            Affirmez votre valeur et votre posture de dirigeant.
+          </h2>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <p class="text-base sm:text-lg text-encre-corps leading-relaxed">
+            Yourself démarre par le personal branding pour rendre votre valeur immédiatement
+            lisible, puis évolue progressivement vers un accompagnement en coaching pragmatique et
+            orienté action pour consolider votre posture.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {posturePillars.map((item) => (
+              <div class="rounded-2xl bg-papier border border-filet px-5 py-4 text-sm font-medium text-encre">
+                {item}
+              </div>
+            ))}
+          </div>
+
+          <Card surface="emeraude-soft" padding="md" class="gap-2">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-emeraude">
+              CADRE CLAIR
+            </p>
+            <p class="text-sm text-encre-corps leading-relaxed">
+              Accompagnement de développement professionnel et personnel, résolument concret et
+              distinct de toute démarche thérapeutique.
+            </p>
+          </Card>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Pause éditoriale centrée -->
+  <section class="py-18 md:py-24 bg-papier">
+    <Container size="narrow" class="text-center space-y-5" data-reveal>
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cerise">
+        GIVE YOURSELF SOME CREDIT.
+      </p>
+      <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold leading-[1.12] text-encre">
+        Arrêtez de minimiser ce que vous accomplissez.
+      </h2>
+      <p class="text-base sm:text-lg text-encre-corps leading-relaxed max-w-xl mx-auto">
+        Reconnaître sa valeur n’est pas manquer d’humilité : c’est poser un regard juste sur son
+        parcours pour oser voir plus grand.
+      </p>
+    </Container>
+  </section>
+
+  <FinalCta
+    eyebrow="YOURSELF"
+    heading="Vous avez plus à révéler que vous ne le pensez."
+    body="Parlons de votre posture et de votre prochaine étape."
+    variant="cerise"
+  />
+</BaseLayout>

@@ -40,11 +40,62 @@
   }
 }
 
-/* Signature wordmark font settings — Piste 02 · Club plus rond */
 .font-logo-fraunces {
   font-family: var(--font-display);
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
   font-weight: 900;
+}
+
+.font-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+}
+
+/* Subtle confined graphic patterns from the UX architecture (Deep Winter tones) */
+.pattern-stripes-emeraude {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(242, 230, 109, 0.16) 0px,
+    rgba(242, 230, 109, 0.16) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+}
+
+.pattern-stripes-cerise {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(235, 199, 222, 0.18) 0px,
+    rgba(235, 199, 222, 0.18) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+}
+
+.pattern-checker-subtle {
+  background-image:
+    linear-gradient(45deg, rgba(235, 199, 222, 0.11) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(235, 199, 222, 0.11) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(235, 199, 222, 0.11) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(235, 199, 222, 0.11) 75%);
+  background-size: 32px 32px;
+  background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+}
+
+.pattern-checker-light {
+  background-image:
+    linear-gradient(45deg, rgba(114, 13, 53, 0.05) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(114, 13, 53, 0.05) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(114, 13, 53, 0.05) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(114, 13, 53, 0.05) 75%);
+  background-size: 32px 32px;
+  background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+}
+
+/* Native HTML dialog modal polish */
+dialog.bloom-dialog::backdrop {
+  background: rgba(36, 22, 29, 0.55);
+  backdrop-filter: blur(4px);
 }
 
 /* Editorial long-form prose (Blog & Études de cas MDX) */
@@ -109,7 +160,7 @@
 }
 
 .bloom-prose ul {
-  list-style-type: square;
+  list-style-type: disc;
 }
 
 .bloom-prose ul li::marker {
@@ -145,7 +196,7 @@
 /* Progressive scroll-reveal (GPU transform + opacity only, never blocks LCP) */
 .js-ready [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
   transition:
     opacity var(--duration-reveal) var(--ease-editorial),
     transform var(--duration-reveal) var(--ease-editorial);

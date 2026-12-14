@@ -1,11 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Section from '../../components/ui/Section.astro';
 import Container from '../../components/ui/Container.astro';
-import EditorialHeading from '../../components/ui/EditorialHeading.astro';
 import Card from '../../components/ui/Card.astro';
-import Badge from '../../components/ui/Badge.astro';
+import FinalCta from '../../components/sections/FinalCta.astro';
 import { SITE_META } from '../../data/brand';
 import { getDictionary } from '../../i18n';
 
@@ -25,41 +23,45 @@ const breadcrumbs = [
   description={t.caseStudies.description}
   breadcrumbs={breadcrumbs}
 >
-  <Section surface="cerise" padding="md" bordered={false}>
-    <Container>
-      <EditorialHeading
-        as="h1"
-        tone="dark"
-        kicker={t.caseStudies.kicker}
-        title={t.caseStudies.title}
-        accent={t.caseStudies.titleAccent}
-        lead={t.caseStudies.description}
-      />
+  <section class="py-14 md:py-18 bg-blanc border-b border-filet">
+    <Container size="narrow" class="space-y-4">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-emeraude">
+        {t.caseStudies.kicker}
+      </p>
+      <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.06] text-encre">
+        {t.caseStudies.title}{' '}
+        <span class="italic font-normal text-cerise">{t.caseStudies.titleAccent}</span>
+      </h1>
+      <p class="text-base sm:text-lg text-encre-corps leading-relaxed max-w-xl">
+        {t.caseStudies.description}
+      </p>
     </Container>
-  </Section>
-  <div class="h-2.5 w-full bg-framboise" aria-hidden="true" />
+  </section>
 
-  <Section surface="papier">
+  <section class="py-18 md:py-24 bg-papier">
     <Container>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
         {studies.map((study) => (
-          <Card href={`/etudes-de-cas/${study.id}`} surface="blanc" padding="lg">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <Badge tone="emeraude">{study.data.territory}</Badge>
-              <span class="text-xs text-encre-meta">
-                {study.data.sector} · {study.data.duration}
-              </span>
+          <Card href={`/etudes-de-cas/${study.id}`} surface="blanc" padding="lg" class="justify-between gap-6">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-encre-meta">
+                <span class="text-emeraude font-semibold">{study.data.territory}</span>
+                <span aria-hidden="true">·</span>
+                <span>{study.data.sector}</span>
+                <span aria-hidden="true">·</span>
+                <span>{study.data.duration}</span>
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-semibold leading-snug text-encre group-hover:text-cerise transition-colors">
+                {study.data.title}
+              </h2>
+              <p class="text-sm text-encre-corps leading-relaxed">{study.data.description}</p>
             </div>
-            <h2 class="font-serif text-2xl sm:text-3xl leading-snug text-cerise group-hover:text-emeraude transition-colors">
-              {study.data.title}
-            </h2>
-            <p class="mt-3 text-sm text-encre-corps leading-relaxed flex-1">
-              {study.data.description}
-            </p>
-            <div class="mt-6 pt-5 border-t border-filet grid grid-cols-3 gap-4">
+            <div class="pt-5 border-t border-filet grid grid-cols-3 gap-4">
               {study.data.metrics.map((m) => (
                 <div>
-                  <p class="font-serif text-2xl text-cerise leading-none tabular-nums">{m.value}</p>
+                  <p class="font-serif text-2xl sm:text-3xl font-semibold text-cerise leading-none tabular-nums">
+                    {m.value}
+                  </p>
                   <p class="mt-1 text-[11px] text-encre-meta leading-snug">{m.label}</p>
                 </div>
               ))}
@@ -68,5 +70,11 @@ const breadcrumbs = [
         ))}
       </div>
     </Container>
-  </Section>
+  </section>
+
+  <FinalCta
+    heading="Prêt à écrire la prochaine étape de votre entreprise ?"
+    body="Échangeons 30 minutes en visio sur vos enjeux prioritaires."
+    variant="cerise"
+  />
 </BaseLayout>

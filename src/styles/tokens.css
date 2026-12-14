@@ -11,6 +11,7 @@
   --color-cerise-hover: #5B092A;
   --color-saphir: #163D8C;
   --color-emeraude: #00745F;
+  --color-emeraude-deep: #005C4B;
   --color-emeraude-hover: #005C4B;
   --color-framboise: #D42F70;
 
@@ -21,11 +22,16 @@
   --color-citron-givre: #F2E66D;
   --color-citron-hover: #F7EE92;
 
+  /* Surfaces pastel dérivées Deep Winter (pour cartes d'univers & rubriques UX) */
+  --color-emeraude-soft: #EBF5F2;
+  --color-cerise-soft: #F8ECF2;
+  --color-citron-soft: #FCF8D9;
+
   /* Réserves & Neutres éditoriaux */
   --color-noir: #111111;
   --color-blanc: #FFFFFF;
   --color-papier: #F9F6F9;
-  --color-papier-alt: #F5EEF3;
+  --color-papier-alt: #F3EBF0;
   --color-encre: #24161D;
   --color-encre-corps: #3D2A34;
   --color-encre-douce: #5A4450;
@@ -34,9 +40,9 @@
   --color-filet-fort: #B8A5B0;
 
   /* Rythme éditorial & géométrie */
-  --container-bloom: 1180px;
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-bloom: 1220px;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 150ms;
-  --duration-base: 300ms;
-  --duration-reveal: 650ms;
+  --duration-base: 260ms;
+  --duration-reveal: 600ms;
 }

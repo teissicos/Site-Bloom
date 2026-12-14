@@ -1,97 +1,196 @@
 ---
 import BloomLogo from '../brand/BloomLogo.astro';
 import { SITE_META } from '../../data/brand';
-import { getDictionary, type Locale } from '../../i18n';
+import type { Locale } from '../../i18n';
 
 interface Props {
   lang?: Locale;
 }
 
-const { lang = 'fr' } = Astro.props;
-const t = getDictionary(lang);
 const year = new Date().getFullYear();
+
+const footerLinks = [
+  { href: '/', label: 'Accueil' },
+  { href: '/your-business', label: 'Your Business' },
+  { href: '/yourself', label: 'Yourself' },
+  { href: '/methode', label: 'La méthode BLOOM' },
+  { href: '/etudes-de-cas', label: 'Études de cas' },
+  { href: '/a-propos', label: 'À propos' },
+  { href: '/blog', label: 'BLOOM LE CLUB' },
+  { href: '/contact', label: 'Contact' },
+];
 ---
 
-<footer class="border-t border-filet bg-papier">
-  <div class="max-w-[1180px] mx-auto px-6 pt-16 pb-12">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-filet">
-      <div class="md:col-span-5 space-y-4">
+<footer class="mt-auto bg-cerise text-papier">
+  <div class="max-w-[1220px] mx-auto px-5 sm:px-8 pt-16 pb-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-papier/15">
+      <div class="lg:col-span-5 space-y-4">
         <a href="/" aria-label="BLOOM — Accueil" class="inline-block">
           <BloomLogo
-            inkColor="#720D35"
-            oliveColor="#D42F70"
-            bgColor="#F9F6F9"
+            inkColor="#F2E66D"
+            oliveColor="#EBC7DE"
+            bgColor="#720D35"
             withBaseline={true}
-            class="w-[205px] h-auto"
+            class="w-[210px] h-auto"
           />
         </a>
-        <p class="text-sm text-encre-corps leading-relaxed max-w-[38ch]">
-          {SITE_META.defaultDescription}
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-citron-givre pt-1">
+          SEE YOUR VALUE. GROW YOUR POTENTIAL.
+        </p>
+        <p class="text-sm text-rose-givre/90 leading-relaxed max-w-[34ch]">
+          Conseil stratégique 360° &amp; accompagnement des dirigeants, par {SITE_META.founder}.
         </p>
       </div>
 
-      <div class="md:col-span-2 space-y-3">
-        <p class="text-xs uppercase tracking-[0.14em] text-encre-meta font-semibold">
-          {t.footer.navigation}
-        </p>
-        <ul class="space-y-2 text-sm text-encre-douce">
-          <li><a href="/#methode-ctb" class="hover:text-cerise transition-colors">{t.nav.method}</a></li>
-          <li><a href="/etudes-de-cas" class="hover:text-cerise transition-colors">{t.nav.caseStudies}</a></li>
-          <li><a href="/blog" class="hover:text-cerise transition-colors">{t.nav.blog}</a></li>
-          <li><a href="/design-system" class="hover:text-cerise transition-colors">{t.nav.designSystem}</a></li>
+      <div class="lg:col-span-3 space-y-4">
+        <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-citron-givre">
+          Navigation
+        </h2>
+        <ul class="space-y-2 text-sm">
+          {footerLinks.map((item) => (
+            <li>
+              <a href={item.href} class="text-papier/90 hover:text-citron-givre transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
 
-      <div class="md:col-span-2 space-y-3">
-        <p class="text-xs uppercase tracking-[0.14em] text-encre-meta font-semibold">
-          {t.footer.territories}
-        </p>
-        <ul class="space-y-2 text-sm text-encre-douce">
-          <li><a href="/#territoires" class="hover:text-cerise transition-colors">Your Business</a></li>
-          <li><a href="/#territoires" class="hover:text-cerise transition-colors">Yourself</a></li>
-        </ul>
-      </div>
-
-      <div class="md:col-span-3 space-y-3">
-        <p class="text-xs uppercase tracking-[0.14em] text-encre-meta font-semibold">
-          {t.footer.contact}
-        </p>
-        <div class="text-sm text-encre-corps space-y-1.5">
-          <p class="font-semibold text-cerise">{SITE_META.founder}</p>
-          <p>{SITE_META.tagline}</p>
-          <p>
-            <a href={`mailto:${SITE_META.email}`} class="text-cerise hover:underline underline-offset-4">
-              {SITE_META.email}
-            </a>
+      <div class="lg:col-span-4 space-y-6">
+        <div class="space-y-2">
+          <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-citron-givre">
+            Communauté &amp; Échange
+          </h2>
+          <p class="text-sm text-rose-givre/90">
+            Déclics éditoriaux et communauté sur Instagram.
           </p>
-          <p>
+          <div class="flex flex-col gap-1.5 pt-1 text-sm">
             <a
               href={SITE_META.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-emeraude hover:underline underline-offset-4"
+              class="inline-flex items-center gap-1.5 font-semibold text-papier underline underline-offset-4 hover:text-citron-givre w-fit"
             >
-              @{SITE_META.instagramHandle}
+              @{SITE_META.instagramHandle} ↗
             </a>
-          </p>
+            <a
+              href={`mailto:${SITE_META.email}`}
+              class="text-rose-givre/90 hover:text-citron-givre transition-colors w-fit"
+            >
+              {SITE_META.email}
+            </a>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-blanc/6 border border-papier/15 space-y-2">
+          <p class="text-xs font-medium text-rose-givre">Référentiel marque &amp; composants</p>
+          <a
+            href="/design-system"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-citron-givre hover:underline underline-offset-4"
+          >
+            Ouvrir le Design System BLOOM →
+          </a>
         </div>
       </div>
     </div>
 
-    <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-encre-meta">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="font-semibold text-cerise">{SITE_META.brandName}</span>
-        <span aria-hidden="true">·</span>
-        <span>{SITE_META.baseline}</span>
-        <span aria-hidden="true">·</span>
-        <span>© {year} {SITE_META.founder}. {t.footer.rights}</span>
+    <div class="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-rose-givre/85">
+      <p>© {year} {SITE_META.brandName} — {SITE_META.founder}. Tous droits réservés.</p>
+      <div class="flex flex-wrap items-center gap-5">
+        <button type="button" data-legal-open="mentions" class="hover:text-citron-givre cursor-pointer transition-colors">
+          Mentions légales
+        </button>
+        <button type="button" data-legal-open="confidentialite" class="hover:text-citron-givre cursor-pointer transition-colors">
+          Politique de confidentialité
+        </button>
+        <button type="button" data-legal-open="cookies" class="hover:text-citron-givre cursor-pointer transition-colors">
+          Gestion des cookies
+        </button>
       </div>
-      <a
-        href="#top"
-        class="inline-flex items-center gap-1.5 text-cerise font-medium hover:underline underline-offset-4 whitespace-nowrap"
-      >
-        {t.footer.backToTop} ↑
-      </a>
     </div>
   </div>
 </footer>
+
+<!-- Native accessible Legal Modal -->
+<dialog
+  id="bloom-legal-dialog"
+  class="bloom-dialog m-auto w-[min(92vw,36rem)] rounded-3xl p-7 sm:p-8 bg-blanc text-encre border border-filet shadow-2xl"
+>
+  <div class="space-y-5">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-encre-meta">
+          Information réglementaire
+        </p>
+        <h2 id="bloom-legal-title" class="font-serif text-3xl font-semibold text-cerise mt-1">
+          Mentions légales
+        </h2>
+      </div>
+      <button
+        type="button"
+        id="bloom-legal-close-icon"
+        aria-label="Fermer"
+        class="w-10 h-10 rounded-full border border-filet flex items-center justify-center text-encre hover:border-cerise cursor-pointer shrink-0"
+      >
+        ✕
+      </button>
+    </div>
+    <p id="bloom-legal-body" class="text-sm text-encre-corps leading-relaxed"></p>
+    <div class="flex justify-end pt-2">
+      <button
+        type="button"
+        id="bloom-legal-close-btn"
+        class="px-5 py-2.5 rounded-full bg-cerise text-citron-givre text-sm font-semibold hover:bg-cerise-hover cursor-pointer"
+      >
+        Fermer
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  function initLegalModal() {
+    const dialog = document.getElementById('bloom-legal-dialog') as HTMLDialogElement | null;
+    const titleEl = document.getElementById('bloom-legal-title');
+    const bodyEl = document.getElementById('bloom-legal-body');
+    const closeIcon = document.getElementById('bloom-legal-close-icon');
+    const closeBtn = document.getElementById('bloom-legal-close-btn');
+    if (!dialog || !titleEl || !bodyEl) return;
+
+    const legalDocs: Record<string, [string, string]> = {
+      mentions: [
+        'Mentions légales',
+        'Éditeur du site : BLOOM — Charline Teissier Blanche, conseil stratégique et accompagnement dirigeants. Les informations légales complètes (raison sociale, SIRET, siège social et hébergeur) seront renseignées lors de la mise en ligne officielle.',
+      ],
+      confidentialite: [
+        'Politique de confidentialité',
+        'Les données transmises via le formulaire de contact ou la réservation d’échange découverte sont utilisées exclusivement pour répondre à votre demande (RGPD). Elles ne sont jamais revendues ni partagées à des tiers commerciaux.',
+      ],
+      cookies: [
+        'Gestion des cookies',
+        'Site-Bloom est conçu dans une démarche sobre et respectueuse de votre vie privée : aucun traceur publicitaire ni cookie tiers intrusif n’est déposé sur votre navigateur.',
+      ],
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-legal-open]').forEach((btn) => {
+      btn.onclick = () => {
+        const key = btn.dataset.legalOpen ?? 'mentions';
+        const [title, body] = legalDocs[key] ?? legalDocs.mentions;
+        titleEl.textContent = title;
+        bodyEl.textContent = body;
+        dialog.showModal();
+      };
+    });
+
+    const closeModal = () => dialog.close();
+    if (closeIcon) closeIcon.onclick = closeModal;
+    if (closeBtn) closeBtn.onclick = closeModal;
+    dialog.onclick = (e) => {
+      if (e.target === dialog) dialog.close();
+    };
+  }
+
+  initLegalModal();
+  document.addEventListener('astro:page-load', initLegalModal);
+</script>

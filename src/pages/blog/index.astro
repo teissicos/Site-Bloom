@@ -1,70 +1,227 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Section from '../../components/ui/Section.astro';
 import Container from '../../components/ui/Container.astro';
-import EditorialHeading from '../../components/ui/EditorialHeading.astro';
+import Button from '../../components/ui/Button.astro';
 import Card from '../../components/ui/Card.astro';
-import Badge from '../../components/ui/Badge.astro';
-import { SITE_META } from '../../data/brand';
-import { formatDate, getDictionary } from '../../i18n';
+import FinalCta from '../../components/sections/FinalCta.astro';
+import { CLUB_RUBRICS, SITE_META } from '../../data/brand';
+import clubDeskImg from '../../assets/images/club-desk.jpg';
 
-const t = getDictionary('fr');
 const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === 'fr')).sort(
   (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
 );
 
+const categories = [
+  'all',
+  'Stratégie & Business',
+  'Personal Branding & Posture',
+  'Vie de dirigeant',
+] as const;
+
 const breadcrumbs = [
   { name: 'Accueil', url: '/' },
-  { name: 'Blog', url: '/blog' },
+  { name: 'BLOOM LE CLUB', url: '/blog' },
 ];
 ---
 
 <BaseLayout
-  title={`Blog — ${SITE_META.brandName}`}
-  description={t.blog.description}
+  title={`BLOOM LE CLUB — Articles & Ressources · ${SITE_META.brandName}`}
+  description="L’espace éditorial et communautaire de BLOOM : articles stratégiques, déclics de dirigeants et rendez-vous quotidiens sur @bloom_leclub."
   breadcrumbs={breadcrumbs}
 >
-  <Section surface="cerise" padding="md" bordered={false}>
+  <!-- Hero Magazine 7/5 + Photo 16:9 -->
+  <section class="py-14 md:py-18 bg-blanc border-b border-filet">
     <Container>
-      <EditorialHeading
-        as="h1"
-        tone="dark"
-        kicker={t.blog.kicker}
-        title={t.blog.title}
-        accent={t.blog.titleAccent}
-        lead={t.blog.description}
-      />
-    </Container>
-  </Section>
-  <div class="h-2.5 w-full bg-framboise" aria-hidden="true" />
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cerise">
+            WELCOME TO BLOOM LE CLUB
+          </p>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.06] text-encre">
+            L’espace éditorial et communautaire de BLOOM.
+          </h1>
+          <p class="text-base sm:text-lg text-encre-corps leading-relaxed max-w-xl">
+            Articles stratégiques, déclics de dirigeants et rendez-vous quotidiens sur{' '}
+            <strong class="text-encre font-semibold">@{SITE_META.instagramHandle}</strong>.
+          </p>
+          <div class="pt-1">
+            <Button href={SITE_META.instagram} target="_blank" variant="primary" size="lg">
+              Rejoindre @{SITE_META.instagramHandle} sur Instagram ↗
+            </Button>
+          </div>
+        </div>
 
-  <Section surface="papier">
-    <Container>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <div class="lg:col-span-5">
+          <div class="rounded-[1.75rem] p-3.5 bg-papier border border-filet">
+            <Image
+              src={clubDeskImg}
+              alt="Bureau éditorial BLOOM Le Club"
+              widths={[480, 820]}
+              sizes="(max-width: 1024px) 100vw, 480px"
+              class="w-full rounded-2xl object-cover aspect-[16/9]"
+            />
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Grille Filtrable SEO -->
+  <section class="py-18 md:py-24 bg-papier" data-club-root>
+    <Container class="space-y-10">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div class="space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-emeraude">
+            ARTICLES &amp; RESSOURCES
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.12] text-encre">
+            Prendre de la hauteur, un article à la fois.
+          </h2>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Filtrer les articles par thématique"
+          class="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-full bg-blanc border border-filet"
+        >
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-club-cat={cat}
+              class:list={[
+                'px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer',
+                idx === 0
+                  ? 'bg-cerise text-citron-givre'
+                  : 'text-encre-douce hover:text-cerise',
+              ]}
+            >
+              {cat === 'all' ? 'Toutes les thématiques' : cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {posts.map((post) => (
-          <Card href={`/blog/${post.id}`} surface="blanc" padding="lg">
-            <div class="flex items-center justify-between gap-3 text-xs text-encre-meta mb-4">
-              <Badge tone="papier">{post.data.category}</Badge>
-              <time datetime={post.data.publishedAt.toISOString()}>
-                {formatDate(post.data.publishedAt)}
-              </time>
-            </div>
-            <h2 class="font-serif text-2xl sm:text-3xl leading-snug text-cerise group-hover:text-emeraude transition-colors">
-              {post.data.title}
-            </h2>
-            <p class="mt-3 text-sm text-encre-corps leading-relaxed flex-1">
-              {post.data.description}
-            </p>
-            <div class="mt-6 pt-4 border-t border-filet flex items-center justify-between text-xs">
-              <span class="font-semibold text-cerise uppercase tracking-[0.12em]">
-                {t.blog.readMore} →
+          <div data-club-card data-category={post.data.category}>
+            <Card href={`/blog/${post.id}`} surface="blanc" padding="md" class="h-full justify-between gap-6">
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-encre-meta">
+                  <span class={post.data.accent === 'cerise' ? 'text-cerise font-semibold' : 'text-emeraude font-semibold'}>
+                    {post.data.rubric}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>{post.data.category}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{post.data.readingTime} min</span>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold leading-snug text-encre group-hover:text-cerise transition-colors">
+                  {post.data.title}
+                </h3>
+                <p class="text-sm text-encre-corps leading-relaxed">{post.data.description}</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-cerise underline underline-offset-4">
+                Lire l’article complet →
               </span>
-              <span class="text-encre-meta">{post.data.readingTime} {t.blog.readingTime}</span>
-            </div>
-          </Card>
+            </Card>
+          </div>
         ))}
       </div>
     </Container>
-  </Section>
+  </section>
+
+  <!-- Bento 4x2 : 7 rubriques pastel + 8e tuile CTA Instagram -->
+  <section id="rubriques" class="py-18 md:py-24 bg-blanc border-y border-filet scroll-mt-20">
+    <Container class="space-y-10">
+      <div class="space-y-3" data-reveal>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cerise">
+          COMMUNAUTÉ INSTAGRAM · @BLOOM_LECLUB
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.12] text-encre">
+          Les sept rendez-vous qui rythment BLOOM LE CLUB.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" data-reveal data-reveal-delay="1">
+        {CLUB_RUBRICS.map((r) => (
+          <div
+            class:list={[
+              'rounded-3xl p-6 border space-y-2',
+              r.accent === 'emeraude'
+                ? 'bg-emeraude-soft border-emeraude/15'
+                : r.accent === 'cerise'
+                  ? 'bg-cerise-soft border-cerise/15'
+                  : 'bg-citron-soft border-cerise/15',
+            ]}
+          >
+            <h3 class="font-serif italic text-2xl font-semibold text-encre">{r.name}</h3>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-encre">
+              {r.subtitle}
+            </p>
+            <p class="text-sm text-encre-corps leading-relaxed">{r.description}</p>
+          </div>
+        ))}
+
+        <a
+          href={SITE_META.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-3xl p-6 bg-cerise text-papier flex flex-col justify-between gap-4 transition-transform duration-200 hover:-translate-y-0.5"
+        >
+          <div class="space-y-1">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-rose-givre">
+              INSTAGRAM
+            </p>
+            <p class="font-serif text-2xl font-semibold text-citron-givre">
+              @{SITE_META.instagramHandle}
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-papier underline underline-offset-4">
+            Découvrir le compte ↗
+          </span>
+        </a>
+      </div>
+    </Container>
+  </section>
+
+  <FinalCta
+    heading="Envie de passer à votre propre stratégie ?"
+    body="Réservez un échange découverte en visio."
+    variant="emeraude"
+  />
 </BaseLayout>
+
+<script>
+  function initClubFilter() {
+    const root = document.querySelector('[data-club-root]');
+    if (!root) return;
+
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-club-cat]'));
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-club-card]'));
+
+    tabs.forEach((tab) => {
+      tab.onclick = () => {
+        const selected = tab.dataset.clubCat ?? 'all';
+        tabs.forEach((other) => {
+          const active = other === tab;
+          other.setAttribute('aria-selected', String(active));
+          other.className = active
+            ? 'px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer bg-cerise text-citron-givre'
+            : 'px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer text-encre-douce hover:text-cerise';
+        });
+
+        cards.forEach((card) => {
+          const match = selected === 'all' || card.dataset.category === selected;
+          card.classList.toggle('hidden', !match);
+        });
+      };
+    });
+  }
+
+  initClubFilter();
+  document.addEventListener('astro:page-load', initClubFilter);
+</script>

@@ -1,6 +1,6 @@
 ---
 interface Props {
-  tone?: 'citron' | 'emeraude' | 'framboise' | 'cerise' | 'papier';
+  tone?: 'citron' | 'emeraude' | 'framboise' | 'cerise' | 'papier' | 'emeraude-soft' | 'cerise-soft';
   kicker?: string;
   title?: string;
   class?: string;
@@ -39,12 +39,24 @@ const toneStyles = {
     title: 'text-cerise',
     body: 'text-encre-corps',
   },
+  'emeraude-soft': {
+    box: 'bg-emeraude-soft border border-emeraude/15 text-encre',
+    kicker: 'text-emeraude font-semibold',
+    title: 'text-emeraude-deep',
+    body: 'text-encre-corps',
+  },
+  'cerise-soft': {
+    box: 'bg-cerise-soft border border-cerise/15 text-encre',
+    kicker: 'text-cerise font-semibold',
+    title: 'text-cerise',
+    body: 'text-encre-corps',
+  },
 };
 
 const s = toneStyles[tone];
 ---
 
-<aside class:list={['not-prose px-7 py-7 md:px-10 md:py-9 my-8', s.box, className]}>
+<aside class:list={['not-prose rounded-3xl px-7 py-7 md:px-9 md:py-8 my-8', s.box, className]}>
   {kicker && (
     <p class:list={['text-xs uppercase tracking-[0.14em] mb-2', s.kicker]}>{kicker}</p>
   )}

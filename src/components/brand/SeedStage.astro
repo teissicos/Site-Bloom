@@ -1,0 +1,39 @@
+---
+interface Props {
+  stage: 'clarifier' | 'tisser' | 'booster';
+  size?: number;
+  class?: string;
+}
+
+const { stage, size = 60, class: className = '' } = Astro.props;
+---
+
+{stage === 'clarifier' && (
+  <svg width={size} height={size} viewBox="0 0 80 80" fill="none" class={className} aria-hidden="true">
+    <line x1="12" y1="56" x2="68" y2="56" stroke="#720D35" stroke-width="1.5" opacity="0.3" />
+    <ellipse cx="40" cy="44" rx="11" ry="15" transform="rotate(-14 40 44)" fill="#00745F" />
+    <ellipse cx="39" cy="44" rx="3.5" ry="5.5" transform="rotate(-14 39 44)" fill="#F9F6F9" />
+    <circle cx="40" cy="20" r="3.2" fill="#D42F70" />
+  </svg>
+)}
+
+{stage === 'tisser' && (
+  <svg width={size} height={size} viewBox="0 0 80 80" fill="none" class={className} aria-hidden="true">
+    <path d="M40 66V26" stroke="#00745F" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M40 52C30 52 24 60 18 66" stroke="#00745F" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+    <path d="M40 52C50 52 56 60 62 66" stroke="#00745F" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+    <path d="M40 36C28 35 20 27 18 18C27 18 36 24 40 36Z" fill="#00745F" />
+    <path d="M40 32C52 31 60 23 62 14C53 14 44 20 40 32Z" fill="#720D35" />
+  </svg>
+)}
+
+{stage === 'booster' && (
+  <svg width={size} height={size} viewBox="0 0 80 80" fill="none" class={className} aria-hidden="true">
+    <path d="M40 68V30" stroke="#00745F" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M40 48C29 47 22 40 20 32C28 32 36 37 40 48Z" fill="#00745F" />
+    <circle cx="31" cy="24" r="9.5" fill="#00745F" />
+    <circle cx="49" cy="24" r="9.5" fill="#720D35" />
+    <circle cx="40" cy="14" r="7.5" fill="#F2E66D" />
+    <circle cx="40" cy="26" r="4.5" fill="#F9F6F9" />
+  </svg>
+)}

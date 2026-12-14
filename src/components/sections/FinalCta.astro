@@ -1,0 +1,79 @@
+---
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import { SITE_META } from '../../data/brand';
+
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  body: string;
+  variant?: 'cerise' | 'emeraude' | 'blanc';
+}
+
+const {
+  eyebrow = "LET'S BLOOM TOGETHER!",
+  heading,
+  body,
+  variant = 'cerise',
+} = Astro.props;
+
+const styles = {
+  cerise: {
+    card: 'bg-cerise text-papier',
+    muted: 'text-rose-givre',
+    btn: 'citron' as const,
+    link: 'text-papier hover:text-citron-givre',
+    pattern: 'pattern-checker-subtle',
+  },
+  emeraude: {
+    card: 'bg-emeraude text-blanc',
+    muted: 'text-citron-givre/90',
+    btn: 'citron' as const,
+    link: 'text-blanc hover:text-citron-givre',
+    pattern: 'pattern-checker-subtle',
+  },
+  blanc: {
+    card: 'bg-blanc text-encre border border-filet',
+    muted: 'text-encre-corps',
+    btn: 'primary' as const,
+    link: 'text-cerise hover:text-emeraude',
+    pattern: 'pattern-checker-light',
+  },
+}[variant];
+---
+
+<section class="py-16 md:py-24">
+  <Container>
+    <div class:list={['relative overflow-hidden rounded-[2rem] px-7 py-12 md:px-16 md:py-18', styles.card]} data-reveal>
+      <div
+        class:list={['pointer-events-none absolute top-0 right-0 bottom-0 w-44 opacity-65', styles.pattern]}
+        aria-hidden="true"
+      />
+      <div class="relative max-w-2xl space-y-5">
+        <p class:list={['text-xs font-semibold uppercase tracking-[0.18em]', styles.muted]}>
+          {eyebrow}
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.1] font-semibold">
+          {heading}
+        </h2>
+        <p class:list={['text-base sm:text-lg leading-relaxed', styles.muted]}>
+          {body}
+        </p>
+        <div class="flex flex-wrap items-center gap-4 pt-3">
+          <Button href="/contact#booking" variant={styles.btn} size="lg">
+            Réserver un échange en visio →
+          </Button>
+          <a
+            href="/contact#form"
+            class:list={['inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4 px-2 py-2 transition-colors', styles.link]}
+          >
+            Écrire un message
+          </a>
+        </div>
+        <p class:list={['text-xs font-medium', styles.muted]}>
+          {SITE_META.reassurance}
+        </p>
+      </div>
+    </div>
+  </Container>
+</section>

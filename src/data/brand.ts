@@ -15,15 +15,21 @@ export const SITE_META = {
   brandName: 'BLOOM',
   baseline: 'your business, yourself',
   founder: 'Charline Teissier Blanche',
-  tagline: 'Conseil stratégique & accompagnement',
-  defaultTitle: 'BLOOM — Conseil stratégique & accompagnement · your business, yourself',
+  tagline: 'Conseil stratégique & accompagnement dirigeants',
+  defaultTitle: 'BLOOM — Conseil stratégique 360° & Personal Branding dirigeants',
   defaultDescription:
-    'BLOOM accompagne les entreprises et leurs dirigeants à clarifier leur cap, tisser une vision transversale et booster leur développement durable.',
+    'BLOOM accompagne les entreprises (Your Business) et leurs dirigeants (Yourself) avec la méthode CTB : Clarifier, Tisser, Booster.',
   email: 'bonjour@bloom-conseil.fr',
-  linkedin: 'https://www.linkedin.com',
-  instagram: 'https://www.instagram.com/bloom_leclub',
+  instagram: 'https://www.instagram.com/bloom_leclub/',
   instagramHandle: 'bloom_leclub',
+  reassurance: 'Réponse sous 24h • Sans engagement',
 } as const;
+
+export const CREDIBILITY_METRICS = [
+  { value: '+15 ans', label: 'en marketing & commerce', tone: 'cerise' as const },
+  { value: '+10 ans', label: 'à des postes de direction', tone: 'emeraude' as const },
+  { value: '+3 ans', label: 'à la direction générale d’entreprise', tone: 'cerise' as const },
+];
 
 export const BRAND_COLORS: BrandColor[] = [
   {
@@ -34,7 +40,7 @@ export const BRAND_COLORS: BrandColor[] = [
     rgb: '114, 13, 53',
     role: 'principale',
     mood: 'Profondeur & stature',
-    usage: 'Couleur d’ancrage statutaire, couvertures éditoriales, titres principaux et fonds profonds.',
+    usage: 'Couleur d’ancrage statutaire, territoire Yourself / Cherry, titres et fonds profonds.',
   },
   {
     id: 'bleu-saphir',
@@ -54,7 +60,7 @@ export const BRAND_COLORS: BrandColor[] = [
     rgb: '0, 116, 95',
     role: 'principale',
     mood: 'Ancrage & vitalité',
-    usage: 'Mots clés italiques éditoriaux, univers Olive, damiers et rayures de marque.',
+    usage: 'Territoire Your Business / Olive, italiques éditoriaux, damiers et rayures de marque.',
   },
   {
     id: 'framboise',
@@ -94,7 +100,7 @@ export const BRAND_COLORS: BrandColor[] = [
     rgb: '235, 199, 222',
     role: 'annexe',
     mood: 'Douceur rétro',
-    usage: 'Fonds lumineux éditoriaux, fruit Olive lumineux sur Cerise noire et touches délicates.',
+    usage: 'Accents lumineux sur Cerise noire, fruit Olive lumineux et touches délicates.',
   },
   {
     id: 'citron-givre',
@@ -104,7 +110,7 @@ export const BRAND_COLORS: BrandColor[] = [
     rgb: '242, 230, 109',
     role: 'annexe',
     mood: 'Optimisme & élan',
-    usage: 'Blocs « Grande Idée » et « Promesse », signature sur fond sombre et accents solaires.',
+    usage: 'CTA sur fond sombre, blocs « Grande Idée / Promesse » et signatures solaires.',
   },
   {
     id: 'noir',
@@ -128,68 +134,174 @@ export const BRAND_COLORS: BrandColor[] = [
   },
 ];
 
-export interface BusinessField {
-  id: string;
-  number: string;
-  title: string;
-  summary: string;
-  keyLever: string;
-}
+export const BUSINESS_PILLARS = [
+  {
+    num: '01.',
+    title: 'Stratégie & Développement',
+    items: ['Vision & positionnement', 'Différenciation & modèle économique', 'Priorités de croissance'],
+  },
+  {
+    num: '02.',
+    title: 'Marque & Marketing',
+    items: ['Plateforme de marque & identité', 'Stratégie marketing & communication', 'Expérience & fidélisation client'],
+  },
+  {
+    num: '03.',
+    title: 'Organisation & RH',
+    items: ['Structuration & fonctions clés', 'Management & recrutement', 'Culture & conduite du changement'],
+  },
+  {
+    num: '04.',
+    title: 'Commerce & Performance',
+    items: ['Stratégie commerciale & CA', 'Parcours & relation client', 'Pilotage financier & rentabilité'],
+  },
+];
 
-export const BUSINESS_FIELDS: BusinessField[] = [
+export const BUSINESS_FORMATS = [
   {
-    id: 'strategie',
-    number: '01',
-    title: 'Stratégie & développement',
-    summary: 'Vision, ambition, positionnement, modèle économique et évolution de l’activité.',
-    keyLever: 'Fixer un cap lisible qui arbitre chaque décision opérationnelle.',
+    num: '01.',
+    name: 'THE PIT STOP',
+    subtitle: 'Diagnostic ponctuel',
+    description:
+      'Faire le point sur une problématique précise, trier les urgences et retrouver rapidement de la clarté.',
   },
   {
-    id: 'marketing',
-    number: '02',
-    title: 'Marketing & communication',
-    summary: 'Différenciation, marque, expérience client, acquisition et fidélisation.',
-    keyLever: 'Rendre visible ce qui fait déjà la singularité réelle de l’entreprise.',
+    num: '02.',
+    name: 'THE BLOOM PROJECT',
+    subtitle: 'Enjeu dédié',
+    description:
+      'Un accompagnement ciblé autour d’un cap clé, de la réflexion stratégique jusqu’au plan d’action priorisé.',
   },
   {
-    id: 'organisation',
-    number: '03',
-    title: 'Organisation & structuration',
-    summary: 'Processus, priorités, organisation du travail et conduite du changement.',
-    keyLever: 'Créer un cadre souple qui libère le temps dirigeant sans alourdir.',
+    num: '03.',
+    name: 'THE BLOOM PARTNERSHIP',
+    subtitle: 'Partenariat dans la durée',
+    description:
+      'Votre bras droit décisionnel pour sécuriser vos arbitrages et coordonner vos chantiers tout au long de l’année.',
+  },
+];
+
+export const BLOOM_SIGNATURES = [
+  {
+    name: 'The Blooming File',
+    frenchLabel: 'Portrait initial',
+    description: 'Vos acquis et leviers clés posés dès le départ.',
+    accent: 'emeraude' as const,
   },
   {
-    id: 'rh',
-    number: '04',
-    title: 'Ressources humaines & management',
-    summary: 'Équipes, recrutement, fidélisation, culture et dynamique collective.',
-    keyLever: 'Faire grandir la culture interne au rythme de l’ambition.',
+    name: 'The Cherry Note',
+    frenchLabel: 'Note après séance',
+    description: 'Décisions actées et prochain pas en quelques lignes.',
+    accent: 'cerise' as const,
   },
   {
-    id: 'finance',
-    number: '05',
-    title: 'Finance & pilotage',
-    summary: 'Indicateurs, budget, rentabilité, performance et aide à la décision.',
-    keyLever: 'Piloter avec des repères simples pour oser investir au bon moment.',
+    name: "Look What You've Grown",
+    frenchLabel: 'Suivi des avancées',
+    description: 'Mesurer vos progrès réels et ancrer votre confiance.',
+    accent: 'emeraude' as const,
   },
   {
-    id: 'commerce',
-    number: '06',
-    title: 'Commerce & relation client',
-    summary: 'Stratégie commerciale, développement du chiffre d’affaires et parcours client.',
-    keyLever: 'Transformer la valeur perçue en croissance durable et fidèle.',
+    name: 'The Blooming Portrait',
+    frenchLabel: 'Bilan final',
+    description: 'Une vue claire du chemin parcouru et du cap à tenir.',
+    accent: 'cerise' as const,
+  },
+  {
+    name: 'The Seed Book',
+    frenchLabel: 'Carnet de réflexion',
+    description: 'Un support concret pour vos déclics entre deux séances.',
+    accent: 'emeraude' as const,
+  },
+  {
+    name: 'A Little Something to Help You Bloom',
+    frenchLabel: 'Attention dédiée',
+    description: 'Une marque d’attention choisie pour accompagner un cap.',
+    accent: 'cerise' as const,
+  },
+];
+
+export const HOME_FAQ = [
+  {
+    id: 'temps',
+    point: 'Alléger la charge mentale',
+    question: '« Je manque de temps pour un accompagnement »',
+    answer:
+      'BLOOM est conçu pour trier vos priorités et alléger votre charge mentale — jamais pour vous ajouter des tâches opérationnelles.',
+  },
+  {
+    id: 'budget',
+    point: 'Formats progressifs',
+    question: '« Quel budget prévoir ? »',
+    answer:
+      'Du diagnostic ponctuel (The Pit Stop) au partenariat dans la durée, chaque format est calibré sur mesure sans sur-accompagnement inutile.',
+  },
+  {
+    id: 'posture',
+    point: 'Pragmatisme & action',
+    question: '« Je ne cherche pas de coaching personnel ni de thérapie »',
+    answer:
+      'Notre approche est concrète, orientée posture professionnelle, légitimité et décisions — zéro ésotérisme, zéro thérapie.',
+  },
+];
+
+export const CLUB_RUBRICS = [
+  {
+    name: 'Cherry on Top',
+    subtitle: 'Le détail qui change tout',
+    description: 'Audace et singularité pour votre marque.',
+    accent: 'cerise' as const,
+  },
+  {
+    name: 'Olive You',
+    subtitle: 'Stratégie durable',
+    description: 'Vision, positionnement et cohérence.',
+    accent: 'emeraude' as const,
+  },
+  {
+    name: 'Seed Your Growth',
+    subtitle: 'Actions concrètes',
+    description: 'Questions stratégiques à activer dès maintenant.',
+    accent: 'emeraude' as const,
+  },
+  {
+    name: 'The Pit Stop',
+    subtitle: 'Prendre du recul',
+    description: 'Vérifier votre cap avant d’accélérer.',
+    accent: 'citron' as const,
+  },
+  {
+    name: "Look What You've Grown",
+    subtitle: 'Célébrer vos avancées',
+    description: 'Mesurer le chemin déjà parcouru.',
+    accent: 'cerise' as const,
+  },
+  {
+    name: 'A Little Ego Boost',
+    subtitle: 'Reconnaître sa valeur',
+    description: 'Muscler votre légitimité professionnelle.',
+    accent: 'cerise' as const,
+  },
+  {
+    name: 'The Blooming People',
+    subtitle: 'Regards de dirigeants',
+    description: 'Convictions et déclics d’entrepreneurs.',
+    accent: 'emeraude' as const,
   },
 ];
 
 export interface CTBStep {
   id: 'clarifier' | 'tisser' | 'booster';
   letter: 'C' | 'T' | 'B';
+  num: '01' | '02' | '03';
   kicker: string;
   verb: string;
+  sub: string;
+  shortSub: string;
+  metaphor: string;
   headline: string;
-  description: string;
-  cap: string;
-  summaryLine: string;
+  summary: string;
+  business: string;
+  yourself: string;
   accentColor: string;
 }
 
@@ -197,37 +309,52 @@ export const CTB_STEPS: CTBStep[] = [
   {
     id: 'clarifier',
     letter: 'C',
+    num: '01',
     kicker: 'Clarifier · Comprendre',
-    verb: 'Clarifier',
+    verb: 'CLARIFIER',
+    sub: 'Comprendre & Reconnaître',
+    shortSub: 'Reconnaître',
+    metaphor: 'La graine et le terrain existant.',
     headline: 'Faire le point pour y voir clair.',
-    description:
-      'Poser les choses, comprendre la situation et identifier les forces, les fragilités, les enjeux et les ambitions. Sortir du brouillard, prendre de la hauteur et retrouver une vision claire.',
-    cap: 'Savoir d’où l’on part et où l’on souhaite aller.',
-    summaryLine: 'Clarifier pour savoir où aller.',
+    summary:
+      'Sortir du brouillard, identifier vos forces, vos fragilités et vos objectifs prioritaires.',
+    business:
+      'Diagnostic 360° de votre modèle, marque, organisation et commerce pour isoler les vrais enjeux.',
+    yourself:
+      'Mise en lumière de votre parcours, vos forces distinctives et vos leviers de posture.',
     accentColor: '#00745F',
   },
   {
     id: 'tisser',
     letter: 'T',
+    num: '02',
     kicker: 'Tisser · Relier',
-    verb: 'Tisser',
+    verb: 'TISSER',
+    sub: 'Relier & Révéler',
+    shortSub: 'Révéler',
+    metaphor: 'Les racines qui relient l’ensemble.',
     headline: 'Construire une vision d’ensemble.',
-    description:
-      'Mettre en relation les dimensions de l’entreprise, faire émerger les liens et identifier les leviers. Donner du sens aux décisions et bâtir une toile cohérente et stratégique.',
-    cap: 'Relier les sujets plutôt que multiplier les actions isolées.',
-    summaryLine: 'Tisser pour construire intelligemment.',
+    summary:
+      'Connecter vos dimensions business et humaines pour bâtir une toile stratégique cohérente.',
+    business:
+      'Aligner vision dirigeant, marque, marketing, organisation d’équipe et priorités commerciales.',
+    yourself: 'Relier votre récit professionnel, votre signature personnelle et votre leadership.',
     accentColor: '#720D35',
   },
   {
     id: 'booster',
     letter: 'B',
-    kicker: 'Booster · Mettre en mouvement',
-    verb: 'Booster',
+    num: '03',
+    kicker: 'Booster · Impulser',
+    verb: 'BOOSTER',
+    sub: 'Impulser & Oser',
+    shortSub: 'Propulser',
+    metaphor: 'L’éclosion en mouvement durable.',
     headline: 'Donner l’élan pour oser et avancer.',
-    description:
-      'Définir les priorités, impulser leur mise en place et entretenir une dynamique de progression. Renforcer aussi la confiance, l’audace et la posture du dirigeant.',
-    cap: 'Transformer la stratégie en mouvement, avec la personne.',
-    summaryLine: 'Booster pour oser et avancer.',
+    summary:
+      'Prioriser sans s’éparpiller, décider concrètement et renforcer la confiance pour oser davantage.',
+    business: 'Feuille de route claire, arbitrages assumés et coordination fluide avec vos équipes.',
+    yourself: 'Passage à l’action concret, posture affirmée et recul continu sur vos avancées.',
     accentColor: '#D42F70',
   },
 ];

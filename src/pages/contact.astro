@@ -1,0 +1,418 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import { SITE_META } from '../data/brand';
+
+const breadcrumbs = [
+  { name: 'Accueil', url: '/' },
+  { name: 'Contact', url: '/contact' },
+];
+
+const days = ['Mardi', 'Jeudi', 'Vendredi'];
+const slots = ['09:30', '11:00', '14:30', '16:30'];
+const topics = ['Your Business', 'Yourself', 'Je ne sais pas encore'];
+---
+
+<BaseLayout
+  title={`Contact & Prise de rendez-vous · ${SITE_META.brandName}`}
+  description="Réservez un échange découverte de 30 minutes en visio avec Charline Teissier Blanche ou écrivez un message pour présenter votre projet."
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Hero sobre -->
+  <section class="py-14 md:py-18 bg-blanc border-b border-filet">
+    <Container size="narrow" class="space-y-4">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cerise">
+        LET'S BLOOM TOGETHER!
+      </p>
+      <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.06] text-encre">
+        Parlons de votre projet et de ce que vous souhaitez faire grandir.
+      </h1>
+      <p class="text-base sm:text-lg text-encre-corps leading-relaxed max-w-xl">
+        Choisissez le format qui vous convient le mieux pour en discuter.
+      </p>
+    </Container>
+  </section>
+
+  <!-- Conversion à 2 vitesses : Booking Visio (Émeraude) vs Formulaire qualifié (Blanc) -->
+  <section class="py-16 md:py-24 bg-papier">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- OPTION 1 : RECOMMANDÉ (Booking visio) -->
+        <div
+          id="booking"
+          class="lg:col-span-6 rounded-[2rem] bg-emeraude text-blanc p-7 sm:p-9 space-y-6 scroll-mt-24"
+        >
+          <div class="space-y-2">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-citron-givre">
+              OPTION 1 · RECOMMANDÉ
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-blanc">
+              Réserver un créneau en visio
+            </h2>
+            <p class="text-sm text-blanc/90">
+              Échange découverte de 30 min avec {SITE_META.founder}.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-5 text-xs font-medium py-3.5 border-y border-blanc/20 text-citron-givre">
+            <span>30 min</span>
+            <span>·</span>
+            <span>En visioconférence</span>
+            <span>·</span>
+            <span>Sans engagement</span>
+          </div>
+
+          <div class="rounded-3xl bg-blanc text-encre p-6 sm:p-7">
+            <form id="bloom-booking-form" class="space-y-5">
+              <div class="space-y-2">
+                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-encre-meta">
+                  1. Choisissez un jour
+                </p>
+                <div class="grid grid-cols-3 gap-2">
+                  {days.map((day, idx) => (
+                    <button
+                      type="button"
+                      data-booking-day={day}
+                      aria-pressed={idx === 0 ? 'true' : 'false'}
+                      class:list={[
+                        'py-2.5 px-3 rounded-xl text-xs font-semibold text-center border transition-colors cursor-pointer',
+                        idx === 0
+                          ? 'bg-emeraude text-blanc border-emeraude'
+                          : 'bg-papier text-encre border-filet hover:border-emeraude',
+                      ]}
+                    >
+                      {day}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-encre-meta">
+                  2. Choisissez un horaire
+                </p>
+                <div class="grid grid-cols-4 gap-2">
+                  {slots.map((slot, idx) => (
+                    <button
+                      type="button"
+                      data-booking-slot={slot}
+                      aria-pressed={idx === 1 ? 'true' : 'false'}
+                      class:list={[
+                        'py-2.5 px-2 rounded-xl text-xs font-semibold text-center tabular-nums border transition-colors cursor-pointer',
+                        idx === 1
+                          ? 'bg-cerise text-citron-givre border-cerise'
+                          : 'bg-papier text-encre border-filet hover:border-cerise',
+                      ]}
+                    >
+                      {slot}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-encre mb-1.5" for="bk-name">
+                    Votre prénom et nom *
+                  </label>
+                  <input
+                    id="bk-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Camille Laurent"
+                    class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-papier border border-filet-fort text-encre focus:outline-none focus:border-cerise"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-encre mb-1.5" for="bk-email">
+                    Votre adresse e-mail *
+                  </label>
+                  <input
+                    id="bk-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="vous@entreprise.fr"
+                    class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-papier border border-filet-fort text-encre focus:outline-none focus:border-cerise"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                id="bloom-booking-submit"
+                class="w-full py-3.5 px-6 rounded-full bg-cerise text-citron-givre text-sm font-semibold hover:bg-cerise-hover transition-colors cursor-pointer"
+              >
+                Confirmer ce créneau en visio (Mardi · 11:00)
+              </button>
+              <p class="text-xs text-center text-encre-meta">{SITE_META.reassurance}</p>
+            </form>
+
+            <div id="bloom-booking-confirm" hidden class="space-y-4">
+              <p class="font-serif text-2xl font-semibold text-emeraude">
+                ✓ Votre demande de créneau est enregistrée.
+              </p>
+              <p class="text-sm text-encre-corps leading-relaxed">
+                Créneau souhaité : <strong id="bloom-booking-summary" class="text-encre">Mardi à 11:00</strong>.
+                Vous pouvez aussi confirmer directement par e-mail à{' '}
+                <a href={`mailto:${SITE_META.email}`} class="text-cerise underline underline-offset-4">
+                  {SITE_META.email}
+                </a>.
+              </p>
+              <button
+                type="button"
+                id="bloom-booking-reset"
+                class="text-sm font-semibold text-cerise underline underline-offset-4 cursor-pointer"
+              >
+                Choisir un autre créneau
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- OPTION 2 : PAR ÉCRIT -->
+        <div
+          id="form"
+          class="lg:col-span-6 rounded-[2rem] bg-blanc border border-filet p-7 sm:p-9 space-y-6 scroll-mt-24"
+        >
+          <div class="space-y-2">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cerise">
+              OPTION 2 · PAR ÉCRIT
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-encre">
+              Écrire un message
+            </h2>
+            <p class="text-sm text-encre-corps">
+              Présentez votre besoin en quelques lignes ci-dessous.
+            </p>
+          </div>
+
+          <form id="bloom-contact-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-encre mb-1.5" for="c-name">
+                  Prénom et nom *
+                </label>
+                <input
+                  id="c-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Votre prénom et nom"
+                  class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-papier border border-filet-fort text-encre focus:outline-none focus:border-cerise"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-encre mb-1.5" for="c-email">
+                  Adresse e-mail *
+                </label>
+                <input
+                  id="c-email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="vous@entreprise.fr"
+                  class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-papier border border-filet-fort text-encre focus:outline-none focus:border-cerise"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-encre mb-1.5" for="c-company">
+                Entreprise / activité
+              </label>
+              <input
+                id="c-company"
+                name="company"
+                type="text"
+                placeholder="Nom de votre entreprise"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-papier border border-filet-fort text-encre focus:outline-none focus:border-cerise"
+              />
+            </div>
+
+            <div class="space-y-2">
+              <span class="block text-xs font-semibold text-encre">
+                Vous souhaitez échanger à propos de :
+              </span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {topics.map((topic, idx) => (
+                  <button
+                    type="button"
+                    data-contact-topic={topic}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                    class:list={[
+                      'py-2.5 px-3 rounded-xl text-xs font-semibold text-center border transition-colors cursor-pointer',
+                      idx === 0
+                        ? 'bg-emeraude text-blanc border-emeraude'
+                        : 'bg-papier text-encre border-filet hover:border-cerise',
+                    ]}
+                  >
+                    {topic}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-encre mb-1.5" for="c-msg">
+                Votre message *
+              </label>
+              <textarea
+                id="c-msg"
+                name="message"
+                rows="4"
+                required
+                placeholder="Partagez en quelques lignes votre contexte..."
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-papier border border-filet-fort text-encre focus:outline-none focus:border-cerise"
+              />
+            </div>
+
+            <label class="flex items-start gap-3 text-xs text-encre-corps leading-relaxed cursor-pointer">
+              <input type="checkbox" required class="mt-0.5 accent-cerise" />
+              <span>
+                J’accepte que les informations saisies soient utilisées uniquement pour répondre à ma
+                demande (RGPD). *
+              </span>
+            </label>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-full bg-cerise text-citron-givre text-sm font-semibold hover:bg-cerise-hover transition-colors cursor-pointer"
+            >
+              Envoyer mon message
+            </button>
+            <p class="text-xs text-center text-encre-meta">{SITE_META.reassurance}</p>
+          </form>
+
+          <div id="bloom-contact-confirm" hidden class="rounded-3xl bg-cerise-soft border border-cerise/15 p-7 space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cerise">THANK YOU!</p>
+            <h3 class="font-serif text-3xl font-semibold text-encre">
+              Votre message a bien été enregistré.
+            </h3>
+            <p class="text-sm text-encre-corps leading-relaxed">
+              Il ne reste plus qu’à laisser germer la suite ! (Prêt à être connecté à Formspree,
+              Resend ou Cloudflare Workers lors de la mise en production.)
+            </p>
+            <button
+              type="button"
+              id="bloom-contact-reset"
+              class="text-sm font-semibold text-cerise underline underline-offset-4 cursor-pointer"
+            >
+              Envoyer un autre message
+            </button>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>
+
+<script>
+  function initContactPage() {
+    let selectedDay = 'Mardi';
+    let selectedSlot = '11:00';
+
+    const dayBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-booking-day]'));
+    const slotBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-booking-slot]'));
+    const bookingSubmit = document.getElementById('bloom-booking-submit');
+    const bookingForm = document.getElementById('bloom-booking-form') as HTMLFormElement | null;
+    const bookingConfirm = document.getElementById('bloom-booking-confirm');
+    const bookingSummary = document.getElementById('bloom-booking-summary');
+    const bookingReset = document.getElementById('bloom-booking-reset');
+
+    const syncBookingLabel = () => {
+      if (bookingSubmit) {
+        bookingSubmit.textContent = `Confirmer ce créneau en visio (${selectedDay} · ${selectedSlot})`;
+      }
+      if (bookingSummary) {
+        bookingSummary.textContent = `${selectedDay} à ${selectedSlot}`;
+      }
+    };
+
+    dayBtns.forEach((btn) => {
+      btn.onclick = () => {
+        selectedDay = btn.dataset.bookingDay ?? 'Mardi';
+        dayBtns.forEach((other) => {
+          const active = other === btn;
+          other.setAttribute('aria-pressed', String(active));
+          other.className = active
+            ? 'py-2.5 px-3 rounded-xl text-xs font-semibold text-center border transition-colors cursor-pointer bg-emeraude text-blanc border-emeraude'
+            : 'py-2.5 px-3 rounded-xl text-xs font-semibold text-center border transition-colors cursor-pointer bg-papier text-encre border-filet hover:border-emeraude';
+        });
+        syncBookingLabel();
+      };
+    });
+
+    slotBtns.forEach((btn) => {
+      btn.onclick = () => {
+        selectedSlot = btn.dataset.bookingSlot ?? '11:00';
+        slotBtns.forEach((other) => {
+          const active = other === btn;
+          other.setAttribute('aria-pressed', String(active));
+          other.className = active
+            ? 'py-2.5 px-2 rounded-xl text-xs font-semibold text-center tabular-nums border transition-colors cursor-pointer bg-cerise text-citron-givre border-cerise'
+            : 'py-2.5 px-2 rounded-xl text-xs font-semibold text-center tabular-nums border transition-colors cursor-pointer bg-papier text-encre border-filet hover:border-cerise';
+        });
+        syncBookingLabel();
+      };
+    });
+
+    if (bookingForm && bookingConfirm) {
+      bookingForm.onsubmit = (e) => {
+        e.preventDefault();
+        syncBookingLabel();
+        bookingForm.hidden = true;
+        bookingConfirm.hidden = false;
+      };
+    }
+
+    if (bookingReset && bookingForm && bookingConfirm) {
+      bookingReset.onclick = () => {
+        bookingForm.hidden = false;
+        bookingConfirm.hidden = true;
+      };
+    }
+
+    const topicBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-contact-topic]'));
+    topicBtns.forEach((btn) => {
+      btn.onclick = () => {
+        const topic = btn.dataset.contactTopic ?? '';
+        topicBtns.forEach((other) => {
+          const active = other === btn;
+          other.setAttribute('aria-pressed', String(active));
+          const activeCls =
+            topic === 'Your Business'
+              ? 'bg-emeraude text-blanc border-emeraude'
+              : 'bg-cerise text-citron-givre border-cerise';
+          other.className = active
+            ? `py-2.5 px-3 rounded-xl text-xs font-semibold text-center border transition-colors cursor-pointer ${activeCls}`
+            : 'py-2.5 px-3 rounded-xl text-xs font-semibold text-center border transition-colors cursor-pointer bg-papier text-encre border-filet hover:border-cerise';
+        });
+      };
+    });
+
+    const contactForm = document.getElementById('bloom-contact-form') as HTMLFormElement | null;
+    const contactConfirm = document.getElementById('bloom-contact-confirm');
+    const contactReset = document.getElementById('bloom-contact-reset');
+
+    if (contactForm && contactConfirm) {
+      contactForm.onsubmit = (e) => {
+        e.preventDefault();
+        contactForm.hidden = true;
+        contactConfirm.hidden = false;
+      };
+    }
+
+    if (contactReset && contactForm && contactConfirm) {
+      contactReset.onclick = () => {
+        contactForm.reset();
+        contactForm.hidden = false;
+        contactConfirm.hidden = true;
+      };
+    }
+  }
+
+  initContactPage();
+  document.addEventListener('astro:page-load', initContactPage);
+</script>

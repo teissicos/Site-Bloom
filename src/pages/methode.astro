@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import SeedStage from '../components/brand/SeedStage.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import { CTB_STEPS, SITE_META } from '../data/brand';
+
+const breadcrumbs = [
+  { name: 'Accueil', url: '/' },
+  { name: 'La méthode BLOOM', url: '/methode' },
+];
+---
+
+<BaseLayout
+  title={`La méthode CTB (Clarifier, Tisser, Booster) · ${SITE_META.brandName}`}
+  description="Découvrez la méthode CTB de BLOOM : Clarifier, Tisser, Booster — un fil conducteur concret pour Your Business et Yourself."
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Hero 8/4 + Mini-frise Graine -> Racines -> Éclosion -->
+  <section class="py-14 md:py-18 bg-blanc border-b border-filet">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-8 space-y-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cerise">
+            THE BLOOM WAY · MÉTHODE CTB
+          </p>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.06] text-encre">
+            Clarifier, Tisser, Booster : une méthode concrète pour grandir sans s’éparpiller.
+          </h1>
+          <p class="text-base sm:text-lg text-encre-corps leading-relaxed max-w-xl">
+            Un fil conducteur commun à Your Business et Yourself : reconnaître ce qui existe,
+            relier les enjeux et passer à l’action.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4">
+          <div class="rounded-3xl bg-papier border border-filet p-5 flex items-center justify-between gap-2">
+            <div class="text-center flex flex-col items-center gap-1">
+              <SeedStage stage="clarifier" size={50} />
+              <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-encre-meta">
+                Graine
+              </span>
+            </div>
+            <span class="text-encre-meta/50 text-sm" aria-hidden="true">→</span>
+            <div class="text-center flex flex-col items-center gap-1">
+              <SeedStage stage="tisser" size={50} />
+              <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-encre-meta">
+                Racines
+              </span>
+            </div>
+            <span class="text-encre-meta/50 text-sm" aria-hidden="true">→</span>
+            <div class="text-center flex flex-col items-center gap-1">
+              <SeedStage stage="booster" size={50} />
+              <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-encre-meta">
+                Éclosion
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Sélecteur de Lentille (Perspective Toggle) + 3 grandes cartes CTB -->
+  <section class="py-16 md:py-24 bg-papier" data-method-root>
+    <Container class="space-y-10">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <p class="text-sm font-medium text-encre-corps">
+          Visualiser l’application concrète de la méthode :
+        </p>
+        <div
+          role="tablist"
+          aria-label="Choisir une perspective d’application"
+          class="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-full bg-blanc border border-filet"
+        >
+          {[
+            { id: 'both', label: 'Vue globale' },
+            { id: 'business', label: 'Your Business' },
+            { id: 'yourself', label: 'Yourself' },
+          ].map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-lens-btn={tab.id}
+              class:list={[
+                'px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer',
+                idx === 0
+                  ? 'bg-cerise text-citron-givre'
+                  : 'text-encre-douce hover:text-cerise',
+              ]}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        {CTB_STEPS.map((step) => (
+          <article class="rounded-[2rem] bg-blanc border border-filet p-7 sm:p-9 lg:p-10" data-reveal>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              <div class="lg:col-span-4 space-y-4">
+                <div class="flex items-center gap-4">
+                  <div class="w-14 h-14 rounded-2xl bg-papier border border-filet flex items-center justify-center font-serif text-3xl font-semibold text-cerise">
+                    {step.letter}
+                  </div>
+                  <SeedStage stage={step.id} size={54} />
+                </div>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-[0.16em] text-emeraude tabular-nums">
+                    Étape {step.num}
+                  </p>
+                  <h2 class="font-serif text-3xl font-semibold text-encre mt-1">{step.verb}</h2>
+                  <p class="font-serif italic text-xl text-cerise">{step.sub}</p>
+                </div>
+                <p class="text-xs italic text-encre-meta">{step.metaphor}</p>
+              </div>
+
+              <div class="lg:col-span-8 space-y-6">
+                <p class="text-lg text-encre leading-relaxed">{step.summary}</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" data-lens-grid>
+                  <div
+                    class="rounded-2xl bg-emeraude-soft border border-emeraude/15 p-6 space-y-2"
+                    data-lens-panel="business"
+                  >
+                    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-emeraude">
+                      Côté Your Business
+                    </p>
+                    <p class="text-sm text-encre-corps leading-relaxed">{step.business}</p>
+                  </div>
+
+                  <div
+                    class="rounded-2xl bg-cerise-soft border border-cerise/15 p-6 space-y-2"
+                    data-lens-panel="yourself"
+                  >
+                    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-cerise">
+                      Côté Yourself
+                    </p>
+                    <p class="text-sm text-encre-corps leading-relaxed">{step.yourself}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <FinalCta
+    eyebrow="THE BLOOM WAY"
+    heading="Clarifier pour reconnaître. Tisser pour révéler. Booster pour oser."
+    body="Échangeons en visio pour définir votre prochaine étape."
+    variant="blanc"
+  />
+</BaseLayout>
+
+<script>
+  function initMethodLens() {
+    const root = document.querySelector('[data-method-root]');
+    if (!root) return;
+
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-lens-btn]'));
+    const grids = Array.from(root.querySelectorAll<HTMLElement>('[data-lens-grid]'));
+
+    const applyLens = (lens: string) => {
+      buttons.forEach((btn) => {
+        const active = btn.dataset.lensBtn === lens;
+        btn.setAttribute('aria-selected', String(active));
+        btn.className = active
+          ? 'px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer bg-cerise text-citron-givre'
+          : 'px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer text-encre-douce hover:text-cerise';
+      });
+
+      grids.forEach((grid) => {
+        grid.classList.toggle('md:grid-cols-2', lens === 'both');
+        const biz = grid.querySelector<HTMLElement>('[data-lens-panel="business"]');
+        const self = grid.querySelector<HTMLElement>('[data-lens-panel="yourself"]');
+        if (biz) biz.classList.toggle('hidden', lens === 'yourself');
+        if (self) self.classList.toggle('hidden', lens === 'business');
+      });
+    };
+
+    buttons.forEach((btn) => {
+      btn.onclick = () => applyLens(btn.dataset.lensBtn ?? 'both');
+    });
+  }
+
+  initMethodLens();
+  document.addEventListener('astro:page-load', initMethodLens);
+</script>

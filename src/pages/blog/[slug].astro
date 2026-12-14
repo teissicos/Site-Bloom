@@ -16,7 +16,7 @@ const { Content } = await render(post);
 
 const breadcrumbs = [
   { name: 'Accueil', url: '/' },
-  { name: 'Blog', url: '/blog' },
+  { name: 'BLOOM LE CLUB', url: '/blog' },
   { name: post.data.title, url: `/blog/${post.id}` },
 ];
 
@@ -42,14 +42,16 @@ const articleSchema = {
 <EditorialLayout
   title={post.data.title}
   description={post.data.description}
-  kicker="Journal BLOOM"
+  kicker={post.data.rubric}
   publishedAt={post.data.publishedAt}
   updatedAt={post.data.updatedAt}
   readingTime={post.data.readingTime}
   category={post.data.category}
+  keyTakeaway={post.data.keyTakeaway}
+  accent={post.data.accent}
   tags={post.data.tags}
   backHref="/blog"
-  backLabel="Tous les articles"
+  backLabel="Retour à tous les articles du Club"
   breadcrumbs={breadcrumbs}
   jsonLd={articleSchema}
 >

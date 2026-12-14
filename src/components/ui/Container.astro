@@ -1,18 +1,19 @@
 ---
 interface Props {
-  size?: 'default' | 'narrow' | 'wide';
+  size?: 'default' | 'narrow' | 'reader' | 'wide';
   class?: string;
 }
 
 const { size = 'default', class: className = '' } = Astro.props;
 
 const sizeClasses = {
-  default: 'max-w-[1180px]',
-  narrow: 'max-w-[780px]',
+  default: 'max-w-[1220px]',
+  narrow: 'max-w-[1000px]',
+  reader: 'max-w-[780px]',
   wide: 'max-w-[1320px]',
 };
 ---
 
-<div class:list={[sizeClasses[size], 'mx-auto px-6', className]}>
+<div class:list={[sizeClasses[size], 'mx-auto px-5 sm:px-8', className]}>
   <slot />
 </div>

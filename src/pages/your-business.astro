@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import FruitMark from '../components/brand/FruitMark.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import { BUSINESS_FORMATS, BUSINESS_PILLARS, SITE_META } from '../data/brand';
+
+const breadcrumbs = [
+  { name: 'Accueil', url: '/' },
+  { name: 'Your Business', url: '/your-business' },
+];
+---
+
+<BaseLayout
+  title={`Your Business — Conseil stratégique 360° · ${SITE_META.brandName}`}
+  description="Partenaire stratégique transversal à vos côtés pour prendre de la hauteur, relier stratégie, marque, organisation, RH, commerce et pilotage."
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Hero Univers Olive (Émeraude Deep Winter) -->
+  <section class="relative overflow-hidden bg-emeraude text-blanc py-14 md:py-20 border-b border-filet">
+    <div class="pattern-stripes-emeraude pointer-events-none absolute top-0 right-0 bottom-0 w-44 opacity-75" aria-hidden="true" />
+    <Container class="relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-8 space-y-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-citron-givre">
+            YOUR BUSINESS · OLIVE · LA FORCE D’ÊTRE
+          </p>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold leading-[1.06] text-blanc">
+            Votre entreprise a tout pour grandir.
+          </h1>
+          <p class="text-base sm:text-lg text-blanc/90 leading-relaxed max-w-xl">
+            Partenaire stratégique transversal à vos côtés pour prendre de la hauteur, relier les
+            enjeux et structurer votre développement.
+          </p>
+          <div class="pt-3 space-y-2.5">
+            <Button href="/contact#booking" variant="citron" size="lg">
+              Réserver un échange en visio →
+            </Button>
+            <p class="text-xs font-medium text-citron-givre/90">{SITE_META.reassurance}</p>
+          </div>
+        </div>
+        <div class="lg:col-span-4 flex flex-col items-start gap-3">
+          <FruitMark
+            variant="olive"
+            oliveColor="#F2E66D"
+            bgColor="#00745F"
+            class="w-24 h-auto"
+            decorative={true}
+          />
+          <span class="font-script text-3xl text-citron-givre">
+            Le conseil stratégique, autrement.
+          </span>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Constat éditorial 5/7 -->
+  <section class="py-18 md:py-24 bg-papier">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start" data-reveal>
+        <div class="lg:col-span-5 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-emeraude">
+            VISION TRANSVERSALE 360°
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.12] text-encre">
+            Une entreprise est un tout.
+          </h2>
+        </div>
+        <div class="lg:col-span-7">
+          <p class="text-base sm:text-lg text-encre-corps leading-relaxed">
+            Un frein commercial vient souvent d’un positionnement flou ; la croissance impacte
+            l’organisation, les équipes et la rentabilité. BLOOM évite les silos en reliant toutes
+            vos dimensions clés pour des décisions cohérentes et durables.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Grille 2x2 Piliers Pastel + Périmètre clair -->
+  <section class="py-18 md:py-24 bg-blanc border-y border-filet">
+    <Container class="space-y-10">
+      <div class="max-w-2xl space-y-3" data-reveal>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-emeraude">
+          CHAMPS D’INTERVENTION
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.12] text-encre">
+          Les quatre piliers sur lesquels nous intervenons ensemble.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-reveal data-reveal-delay="1">
+        {BUSINESS_PILLARS.map((pillar) => (
+          <Card surface="emeraude-soft" padding="lg" class="gap-4">
+            <div class="flex items-baseline gap-3">
+              <span class="font-serif text-3xl font-semibold tabular-nums text-emeraude">
+                {pillar.num}
+              </span>
+              <h3 class="font-serif text-2xl font-semibold text-encre">{pillar.title}</h3>
+            </div>
+            <ul class="space-y-2.5 text-sm text-encre-corps">
+              {pillar.items.map((item) => (
+                <li class="flex items-center gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emeraude shrink-0" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        ))}
+      </div>
+
+      <Card surface="papier" padding="lg" class="border-filet-fort/60" data-reveal>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-4 space-y-2">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cerise">
+              NOTRE PÉRIMÈTRE CLAIR
+            </p>
+            <h3 class="font-serif text-2xl font-semibold text-encre">
+              Bras droit décisionnel, pas exécutant opérationnel.
+            </h3>
+          </div>
+          <div class="lg:col-span-8">
+            <p class="text-base text-encre-corps leading-relaxed">
+              BLOOM conseille, structure et coordonne avec vos équipes et experts métiers, sans se
+              substituer à l’exécution opérationnelle de chaque discipline.
+            </p>
+          </div>
+        </div>
+      </Card>
+    </Container>
+  </section>
+
+  <!-- 3 Formats d'accompagnement -->
+  <section class="py-18 md:py-24 bg-papier">
+    <Container class="space-y-10">
+      <div class="max-w-2xl space-y-3" data-reveal>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-emeraude">
+          FORMATS D’ACCOMPAGNEMENT
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.12] text-encre">
+          Trois formats adaptés à votre besoin.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-reveal data-reveal-delay="1">
+        {BUSINESS_FORMATS.map((format) => (
+          <Card surface="blanc" padding="lg" class="justify-between gap-6">
+            <div class="space-y-4">
+              <span class="font-serif text-2xl font-semibold tabular-nums text-emeraude">
+                {format.num}
+              </span>
+              <div>
+                <h3 class="font-sans text-base font-semibold tracking-[0.08em] text-encre">
+                  {format.name}
+                </h3>
+                <p class="font-serif italic text-xl text-cerise mt-1">{format.subtitle}</p>
+              </div>
+              <p class="text-sm text-encre-corps leading-relaxed">{format.description}</p>
+            </div>
+            <a
+              href="/contact#booking"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-emeraude underline underline-offset-4 hover:opacity-80 w-fit"
+            >
+              En discuter lors d’un échange →
+            </a>
+          </Card>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <FinalCta
+    eyebrow="YOUR BUSINESS"
+    heading="Votre entreprise a déjà une histoire. Écrivons la suite."
+    body="Échangeons sur vos priorités actuelles."
+    variant="emeraude"
+  />
+</BaseLayout>

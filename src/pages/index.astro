@@ -1,28 +1,36 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/ui/Section.astro';
 import Container from '../components/ui/Container.astro';
-import EditorialHeading from '../components/ui/EditorialHeading.astro';
 import Button from '../components/ui/Button.astro';
-import Badge from '../components/ui/Badge.astro';
-import Callout from '../components/ui/Callout.astro';
 import Card from '../components/ui/Card.astro';
-import PatternBand from '../components/ui/PatternBand.astro';
-import BloomLogo from '../components/brand/BloomLogo.astro';
 import FruitMark from '../components/brand/FruitMark.astro';
-import { BUSINESS_FIELDS, CTB_STEPS, SITE_META } from '../data/brand';
-import { formatDate } from '../i18n';
+import SeedStage from '../components/brand/SeedStage.astro';
+import FaqAccordion from '../components/sections/FaqAccordion.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import {
+  BLOOM_SIGNATURES,
+  CLUB_RUBRICS,
+  CREDIBILITY_METRICS,
+  CTB_STEPS,
+  HOME_FAQ,
+  SITE_META,
+} from '../data/brand';
+import oliveCherryArt from '../assets/images/olive-cherry-art.jpg';
+import seedBookImg from '../assets/images/seed-book.jpg';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === 'fr'))
   .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
-  .slice(0, 2);
+  .slice(0, 3);
 
 const caseStudies = (
   await getCollection('etudesDeCas', ({ data }) => !data.draft && data.lang === 'fr')
 )
   .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
   .slice(0, 2);
+
+const previewRubrics = CLUB_RUBRICS.filter((r) => r.name !== 'A Little Ego Boost');
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -32,320 +40,529 @@ const websiteSchema = {
   url: Astro.site?.toString() ?? 'https://bloom-conseil.fr',
   inLanguage: 'fr-FR',
 };
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: HOME_FAQ.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+
+const experienceBenefits = [
+  ['Un nouveau regard', 'De la hauteur sans biais interne.'],
+  ['De la clarté', 'Des arbitrages nets et priorisés.'],
+  ['De la valorisation', 'Rendre visible ce qui existe déjà.'],
+  ['Un véritable boost', 'Retrouver l’élan d’oser.'],
+] as const;
 ---
 
 <BaseLayout
   title={SITE_META.defaultTitle}
   description={SITE_META.defaultDescription}
-  jsonLd={websiteSchema}
+  jsonLd={[websiteSchema, faqSchema]}
 >
-  <!-- Hero éditorial Cerise noire (zéro animation bloquante pour LCP optimal) -->
-  <section class="bg-cerise text-papier relative">
-    <Container class="pt-12 pb-20 md:pt-16 md:pb-24">
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-framboise/50 text-xs tracking-[0.14em] uppercase text-citron-givre">
-        <span>{SITE_META.brandName} · {SITE_META.tagline}</span>
-        <span>{SITE_META.baseline}</span>
+  <!-- SECTION 1 : HERO ABOVE-THE-FOLD DUAL-DOORWAY (OLIVE vs CHERRY) -->
+  <section class="py-12 md:py-16 bg-papier">
+    <Container class="space-y-10">
+      <div class="max-w-4xl space-y-4">
+        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-cerise">
+          <span>YOU ARE ALREADY BLOOMING.</span>
+          <span class="text-encre-meta" aria-hidden="true">·</span>
+          <span class="font-serif italic normal-case tracking-[0.04em] font-normal text-base text-encre-douce">
+            Your Business, Yourself
+          </span>
+        </div>
+        <h1 class="font-serif text-[2.45rem] sm:text-5xl lg:text-[3.85rem] font-semibold leading-[1.06] tracking-[-0.015em] text-encre">
+          Le potentiel est déjà là.{' '}
+          <span class="italic font-normal text-cerise">
+            Et si nous faisions éclore la suite ?
+          </span>
+        </h1>
+        <p class="text-base sm:text-lg text-encre-corps leading-relaxed max-w-xl">
+          Vous avez déjà construit l’essentiel. Donnons à vos forces la structure et la place
+          qu’elles méritent.
+        </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-12 md:pt-18">
-        <div class="lg:col-span-7 space-y-6">
-          <p class="text-xs tracking-[0.16em] uppercase text-citron-givre font-medium">
-            Le potentiel est déjà là.
-          </p>
-          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.5rem] leading-[1.02] text-citron-givre">
-            Révéler ce qui est <span class="italic text-rose-givre">déjà là.</span>
-          </h1>
-          <p class="text-base sm:text-lg text-papier/92 max-w-[52ch] leading-relaxed">
-            BLOOM accompagne les entreprises et leurs dirigeants à prendre de la hauteur, relier les
-            dimensions clés de l’activité et transformer leur singularité en dynamique durable.
-          </p>
-
-          <div class="pt-3 flex flex-wrap items-center gap-4">
-            <Button href="#contact" variant="citron" size="lg">
-              Parler de votre projet
-            </Button>
-            <Button href="#methode-ctb" variant="outline-light" size="lg">
-              Découvrir la méthode CTB ↓
-            </Button>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 flex flex-col items-center lg:items-end justify-center">
-          <div class="w-full max-w-[400px] border border-rose-givre/25 bg-cerise-deep px-8 py-12 flex flex-col items-center">
-            <BloomLogo
-              inkColor="#F2E66D"
-              oliveColor="#EBC7DE"
-              bgColor="#630A2D"
-              withBaseline={true}
-              class="w-full max-w-[290px] h-auto"
-            />
-            <div class="mt-8 pt-4 w-full border-t border-rose-givre/20 flex items-center justify-between text-xs text-rose-givre">
-              <span>{SITE_META.founder}</span>
-              <span>Méthode CTB</span>
+      <!-- 2 Portes d'entrée plein cadre Deep Winter -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <a
+          href="/your-business"
+          class="group relative overflow-hidden rounded-[1.75rem] bg-emeraude text-blanc p-8 md:p-10 min-h-[280px] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1"
+        >
+          <div class="pattern-stripes-emeraude pointer-events-none absolute top-0 right-0 bottom-0 w-24 opacity-80" aria-hidden="true" />
+          <div class="relative flex items-start justify-between gap-4">
+            <div class="space-y-2">
+              <span class="block text-xs font-semibold uppercase tracking-[0.18em] text-citron-givre">
+                OLIVE · LA FORCE D’ÊTRE
+              </span>
+              <h2 class="font-serif text-3xl sm:text-[2.25rem] font-semibold leading-tight text-blanc">
+                YOUR BUSINESS
+              </h2>
             </div>
+            <FruitMark
+              variant="olive"
+              oliveColor="#F2E66D"
+              bgColor="#00745F"
+              class="w-14 h-auto shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3"
+              decorative={true}
+            />
           </div>
-        </div>
+          <div class="relative mt-6 space-y-5">
+            <div class="space-y-1.5">
+              <p class="font-serif italic text-2xl leading-snug text-blanc">
+                Faire grandir votre entreprise.
+              </p>
+              <p class="text-sm text-blanc/88 leading-relaxed">
+                Conseil et accompagnement stratégique 360°.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-citron-givre text-cerise text-sm font-semibold transition-colors group-hover:bg-citron-hover">
+              Découvrir Your Business →
+            </span>
+          </div>
+        </a>
+
+        <a
+          href="/yourself"
+          class="group relative overflow-hidden rounded-[1.75rem] bg-cerise text-papier p-8 md:p-10 min-h-[280px] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1"
+        >
+          <div class="pattern-stripes-cerise pointer-events-none absolute top-0 right-0 bottom-0 w-24 opacity-80" aria-hidden="true" />
+          <div class="relative flex items-start justify-between gap-4">
+            <div class="space-y-2">
+              <span class="block text-xs font-semibold uppercase tracking-[0.18em] text-rose-givre">
+                CHERRY · L’ENVIE D’OSER
+              </span>
+              <h2 class="font-serif text-3xl sm:text-[2.25rem] font-semibold leading-tight text-papier">
+                YOURSELF
+              </h2>
+            </div>
+            <FruitMark
+              variant="cherry"
+              cherryColor="#EBC7DE"
+              bgColor="#720D35"
+              class="w-14 h-auto shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:rotate-3"
+              decorative={true}
+            />
+          </div>
+          <div class="relative mt-6 space-y-5">
+            <div class="space-y-1.5">
+              <p class="font-serif italic text-2xl leading-snug text-papier">
+                Révéler tout ce qui vous rend unique.
+              </p>
+              <p class="text-sm text-rose-givre/92 leading-relaxed">
+                Personal Branding, coaching &amp; posture.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-citron-givre text-cerise text-sm font-semibold transition-colors group-hover:bg-citron-hover">
+              Découvrir Yourself →
+            </span>
+          </div>
+        </a>
       </div>
     </Container>
-    <div class="h-3 w-full bg-framboise" aria-hidden="true" />
   </section>
 
-  <!-- 01 · Territoires : Your Business & Yourself -->
-  <Section id="territoires" surface="blanc">
+  <!-- SECTION 2 : BANDEAU DE CRÉDIBILITÉ -->
+  <section class="py-9 bg-blanc border-y border-filet">
     <Container>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start" data-reveal>
-        <div class="lg:col-span-5">
-          <EditorialHeading
-            kicker="01 / Positionnement & territoires"
-            title="De la hauteur. De la cohérence."
-            accent="Et de l’élan."
-            lead="Faire grandir l’entreprise tout en permettant à son dirigeant de grandir avec elle."
-          />
-        </div>
-        <div class="lg:col-span-7 space-y-5">
-          <p class="text-lg font-medium text-cerise leading-snug">
-            BLOOM est une société de conseil et d’accompagnement stratégique, aux côtés des
-            entreprises et de leurs dirigeants pour les aider à se structurer, à évoluer et à se
-            développer.
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 md:divide-x md:divide-filet">
+        {CREDIBILITY_METRICS.map((m, idx) => (
+          <div class:list={['flex items-baseline gap-3.5', idx > 0 ? 'md:pl-8' : '']}>
+            <span
+              class:list={[
+                'font-serif text-4xl sm:text-[2.65rem] font-semibold leading-none tabular-nums whitespace-nowrap',
+                m.tone === 'emeraude' ? 'text-emeraude' : 'text-cerise',
+              ]}
+            >
+              {m.value}
+            </span>
+            <span class="text-sm font-medium text-encre-corps">{m.label}</span>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- SECTION 3 : CONVICTION (Grille asymétrique 7/5 + Cadre Galerie) -->
+  <section class="py-18 md:py-24 bg-papier">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center" data-reveal>
+        <div class="lg:col-span-7 space-y-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-emeraude">
+            YOU DON'T NEED TO START OVER.
           </p>
-          <p class="text-[15px] text-encre-corps leading-relaxed">
-            L’accompagnement ne se limite pas au marketing : stratégie, organisation, ressources
-            humaines, finance, commerce, communication et management contribuent ensemble au
-            développement.
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold leading-[1.12] text-encre">
+            Vous n’avez pas besoin de tout recommencer pour aller plus loin.
+          </h2>
+          <p class="text-base sm:text-[1.0625rem] text-encre-corps leading-relaxed max-w-xl">
+            Les plus belles évolutions partent de ce qui existe déjà. BLOOM vous aide à prendre du
+            recul, structurer vos priorités et activer les bons leviers — sans alourdir votre
+            quotidien.
           </p>
-          <Callout tone="citron" kicker="La promesse" class="!my-2">
-            <p class="font-serif text-2xl sm:text-[1.75rem] leading-snug text-cerise">
-              Aider les entreprises à révéler leur potentiel. Et les dirigeants à prendre pleinement
-              conscience du leur.
+          <Card surface="blanc" padding="md">
+            <p class="font-serif italic text-2xl sm:text-[1.65rem] leading-snug text-cerise">
+              « Mieux voir, mieux valoriser et mieux mobiliser ce qui a déjà grandi. »
             </p>
-          </Callout>
+          </Card>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-[1.75rem] p-3.5 bg-blanc border border-filet">
+            <Image
+              src={oliveCherryArt}
+              alt="Illustration éditoriale Olive et Cherry dans la palette Deep Winter de BLOOM"
+              widths={[480, 760]}
+              sizes="(max-width: 1024px) 100vw, 460px"
+              class="w-full rounded-2xl object-cover aspect-[4/3]"
+            />
+            <div class="flex items-center justify-between text-xs text-encre-meta pt-3.5 px-1">
+              <span>Olive · Ancrage &amp; vision</span>
+              <span aria-hidden="true">·</span>
+              <span>Cherry · Audace &amp; singularité</span>
+            </div>
+          </div>
         </div>
       </div>
+    </Container>
+  </section>
 
-      <!-- Duo Cherry & Olive -->
-      <div class="mt-16 grid grid-cols-1 md:grid-cols-2 items-stretch" data-reveal data-reveal-delay="1">
-        <div class="bg-cerise text-papier p-8 md:p-10 flex flex-col justify-between">
-          <div>
-            <div class="flex items-start justify-between gap-4">
-              <p class="text-xs tracking-[0.14em] uppercase text-rose-givre">
-                01 · Your Business · Cherry
-              </p>
-              <FruitMark
-                variant="cherry"
-                cherryColor="#F2E66D"
-                bgColor="#720D35"
-                class="w-11 h-11 shrink-0"
-                decorative={true}
-              />
-            </div>
-            <h3 class="mt-4 font-serif text-3xl sm:text-4xl text-citron-givre">
-              Conseil stratégique transversal.
-            </h3>
-            <p class="mt-4 text-[15px] text-papier/92 leading-relaxed">
-              Prendre de la hauteur, identifier les enjeux prioritaires et structurer les six champs
-              clés de l’entreprise pour construire une vision globale et cohérente.
-            </p>
-          </div>
-          <p class="mt-8 pt-4 border-t border-rose-givre/25 text-xs text-rose-givre">
-            Stratégie · Marketing · Organisation · RH · Finance · Commerce
-          </p>
-        </div>
+  <!-- SECTION 4 : LES DEUX UNIVERS (Cartes pastel + Pinyon Script) -->
+  <section class="py-18 md:py-24 bg-blanc border-y border-filet">
+    <Container class="space-y-12">
+      <div class="max-w-2xl space-y-3" data-reveal>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-encre-meta">
+          SEE YOUR VALUE. GROW YOUR POTENTIAL.
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold leading-[1.12] text-encre">
+          Deux univers complémentaires, un même terrain fertile.
+        </h2>
+      </div>
 
-        <div class="bg-emeraude text-blanc p-8 md:p-10 flex flex-col justify-between">
-          <div>
-            <div class="flex items-start justify-between gap-4">
-              <p class="text-xs tracking-[0.14em] uppercase text-citron-givre">
-                02 · Yourself · Olive
-              </p>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" data-reveal data-reveal-delay="1">
+        <Card surface="emeraude-soft" padding="lg" class="justify-between gap-8">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-[0.18em] text-emeraude">
+                01 · YOUR BUSINESS
+              </span>
               <FruitMark
                 variant="olive"
-                oliveColor="#F2E66D"
-                bgColor="#00745F"
-                class="w-11 h-11 shrink-0"
+                oliveColor="#00745F"
+                bgColor="#EBF5F2"
+                class="w-9 h-auto"
                 decorative={true}
               />
             </div>
-            <h3 class="mt-4 font-serif text-3xl sm:text-4xl text-citron-givre">
-              La personne qui porte l’ambition.
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-encre">
+              Votre entreprise a tout pour grandir.
             </h3>
-            <p class="mt-4 text-[15px] text-blanc/95 leading-relaxed">
-              Personal branding dirigeant : clarifier son identité professionnelle, reconnaître ses
-              forces et valoriser sa singularité à travers son image, son discours et sa présence.
+            <p class="text-base text-encre-corps leading-relaxed">
+              Stratégie, marque, marketing, organisation, RH, commerce et pilotage : prenez de la
+              hauteur et sécurisez vos décisions.
             </p>
           </div>
-          <p class="mt-8 pt-4 border-t border-blanc/25 text-xs text-citron-givre">
-            Identité · Discours · Posture assumée · Confiance durable
-          </p>
-        </div>
-      </div>
-
-      <!-- 6 champs d'intervention -->
-      <div class="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8" data-reveal>
-        {BUSINESS_FIELDS.map((field) => (
-          <div class="pt-5 border-t border-filet">
-            <span class="text-xs font-medium tracking-[0.12em] text-encre-meta tabular-nums">
-              {field.number}
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-emeraude/15">
+            <span class="font-script text-2xl text-emeraude">
+              Le conseil stratégique, autrement.
             </span>
-            <h3 class="mt-1.5 font-sans text-base font-semibold text-cerise">{field.title}</h3>
-            <p class="mt-1.5 text-sm text-encre-corps leading-relaxed">{field.summary}</p>
+            <Button href="/your-business" variant="emeraude" size="md">
+              Explorer Your Business →
+            </Button>
           </div>
-        ))}
-      </div>
-    </Container>
-  </Section>
+        </Card>
 
-  <!-- 02 · Méthode CTB -->
-  <Section id="methode-ctb" surface="papier">
-    <Container>
-      <div data-reveal>
-        <EditorialHeading
-          kicker="02 / La méthode BLOOM"
-          title="Clarifier. Tisser."
-          accent="Booster."
-          lead="Trois étapes complémentaires pour passer de la réflexion à une progression cohérente et mesurable."
-        />
-      </div>
-
-      <div
-        class="mt-12 grid grid-cols-1 md:grid-cols-3 border border-filet bg-blanc divide-y md:divide-y-0 md:divide-x divide-filet"
-        data-reveal
-        data-reveal-delay="1"
-      >
-        {CTB_STEPS.map((step) => (
-          <div class="p-8 flex flex-col justify-between gap-6">
-            <div>
-              <div class="flex items-baseline justify-between gap-4">
-                <span class="font-serif text-6xl leading-none" style={`color: ${step.accentColor};`}>
-                  {step.letter}
-                </span>
-                <span class="text-[11px] uppercase tracking-[0.14em] text-encre-meta">
-                  {step.kicker}
-                </span>
-              </div>
-              <h3 class="mt-5 font-serif text-2xl sm:text-[1.75rem] leading-snug text-cerise">
-                {step.headline}
-              </h3>
-              <p class="mt-3 text-sm text-encre-corps leading-relaxed">{step.description}</p>
+        <Card surface="cerise-soft" padding="lg" class="justify-between gap-8">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-[0.18em] text-cerise">
+                02 · YOURSELF
+              </span>
+              <FruitMark
+                variant="cherry"
+                cherryColor="#720D35"
+                bgColor="#F8ECF2"
+                class="w-9 h-auto"
+                decorative={true}
+              />
             </div>
-            <p class="pt-4 border-t border-filet font-serif text-lg italic text-cerise">
-              {step.cap}
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-encre">
+              Et si vous preniez pleinement votre place ?
+            </h3>
+            <p class="text-base text-encre-corps leading-relaxed">
+              Clarifiez votre identité professionnelle, affirmez votre posture et osez voir plus
+              grand.
             </p>
           </div>
-        ))}
-      </div>
-
-      <div class="mt-6 bg-citron-givre px-8 py-7 md:px-10 grid grid-cols-1 md:grid-cols-3 gap-4" data-reveal>
-        {CTB_STEPS.map((step) => (
-          <p class="text-sm sm:text-base font-semibold text-cerise">{step.summaryLine}</p>
-        ))}
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-cerise/15">
+            <span class="font-script text-2xl text-cerise">
+              Révélez ce qui vous rend unique.
+            </span>
+            <Button href="/yourself" variant="primary" size="md">
+              Explorer Yourself →
+            </Button>
+          </div>
+        </Card>
       </div>
     </Container>
-  </Section>
+  </section>
 
-  <!-- 03 · Études de cas & Journal (maillage SEO interne) -->
-  <Section surface="blanc">
-    <Container>
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6" data-reveal>
-        <EditorialHeading
-          kicker="03 / Études de cas"
-          title="Des trajectoires"
-          accent="structurées."
-        />
-        <Button href="/etudes-de-cas" variant="outline" size="sm">
-          Toutes les études de cas →
+  <!-- SECTION 5 : MÉTHODE CTB (Graine -> Racines -> Éclosion) -->
+  <section class="py-18 md:py-24 bg-papier">
+    <Container class="space-y-10">
+      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+        <div class="max-w-2xl space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cerise">THE BLOOM WAY</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold leading-[1.12] text-encre">
+            Trois étapes pour faire éclore votre potentiel.
+          </h2>
+        </div>
+        <Button href="/methode" variant="ghost">
+          Découvrir la méthode →
         </Button>
       </div>
 
-      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6" data-reveal data-reveal-delay="1">
-        {caseStudies.map((study) => (
-          <Card href={`/etudes-de-cas/${study.id}`} surface="papier" padding="lg">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <Badge tone="emeraude">{study.data.territory}</Badge>
-              <span class="text-xs text-encre-meta">{study.data.sector}</span>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-reveal data-reveal-delay="1">
+        {CTB_STEPS.map((step) => (
+          <Card surface="blanc" padding="md" class="gap-5">
+            <div class="flex items-center justify-between">
+              <span class="font-serif text-3xl font-semibold tabular-nums text-emeraude">
+                {step.num}
+              </span>
+              <SeedStage stage={step.id} size={58} />
             </div>
-            <h3 class="font-serif text-2xl sm:text-3xl leading-snug text-cerise group-hover:text-emeraude transition-colors">
-              {study.data.title}
-            </h3>
-            <p class="mt-3 text-sm text-encre-corps leading-relaxed flex-1">
-              {study.data.description}
-            </p>
-            <div class="mt-6 pt-5 border-t border-filet grid grid-cols-3 gap-4">
-              {study.data.metrics.map((m) => (
-                <div>
-                  <p class="font-serif text-2xl text-cerise leading-none tabular-nums">{m.value}</p>
-                  <p class="mt-1 text-[11px] text-encre-meta leading-snug">{m.label}</p>
-                </div>
-              ))}
+            <div>
+              <h3 class="font-serif text-2xl font-semibold text-encre">{step.verb}</h3>
+              <p class="font-serif italic text-lg text-cerise">{step.shortSub}</p>
             </div>
+            <p class="text-sm text-encre-corps leading-relaxed">{step.summary}</p>
           </Card>
         ))}
-
-        <PatternBand pattern="checkerboard" class="min-h-[280px]" />
       </div>
+    </Container>
+  </section>
 
-      <!-- Journal / Blog -->
-      <div class="mt-20 pt-16 border-t border-filet">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6" data-reveal>
-          <EditorialHeading
-            kicker="04 / Journal & réflexions"
-            title="Prendre du recul,"
-            accent="passer à l’action."
-          />
-          <Button href="/blog" variant="outline" size="sm">
-            Lire tout le blog →
-          </Button>
+  <!-- SECTION 6 : EXPÉRIENCE & LES 6 SIGNATURES BLOOM -->
+  <section class="py-18 md:py-24 bg-blanc border-y border-filet">
+    <Container class="space-y-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center" data-reveal>
+        <div class="lg:col-span-6 space-y-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-emeraude">
+            MORE THAN A STRATEGY
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.12] text-encre">
+            Une expérience pensée pour alléger votre charge mentale et révéler votre valeur.
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {experienceBenefits.map(([title, desc]) => (
+              <div class="rounded-2xl p-4 bg-papier border border-filet">
+                <h3 class="font-sans text-sm font-semibold text-cerise">{title}</h3>
+                <p class="text-xs text-encre-corps leading-relaxed mt-1">{desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6" data-reveal data-reveal-delay="1">
-          {posts.map((post) => (
-            <Card href={`/blog/${post.id}`} surface="blanc" padding="lg">
-              <div class="flex items-center justify-between gap-3 text-xs text-encre-meta mb-4">
-                <Badge tone="papier">{post.data.category}</Badge>
-                <time datetime={post.data.publishedAt.toISOString()}>
-                  {formatDate(post.data.publishedAt)}
-                </time>
-              </div>
-              <h3 class="font-serif text-2xl sm:text-[1.75rem] leading-snug text-cerise group-hover:text-emeraude transition-colors">
-                {post.data.title}
-              </h3>
-              <p class="mt-3 text-sm text-encre-corps leading-relaxed flex-1">
-                {post.data.description}
+        <div class="lg:col-span-6">
+          <div class="rounded-[1.75rem] p-3.5 bg-papier border border-filet">
+            <Image
+              src={seedBookImg}
+              alt="Carnet de réflexion stratégique The Seed Book sur bureau en pierre claire"
+              widths={[480, 760]}
+              sizes="(max-width: 1024px) 100vw, 560px"
+              class="w-full rounded-2xl object-cover aspect-[4/3]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-6" data-reveal>
+        <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-filet">
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-encre">
+            Les Signatures BLOOM
+          </h3>
+          <p class="text-xs text-encre-meta">
+            Exemples de rituels BLOOM, adaptés selon chaque format.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {BLOOM_SIGNATURES.map((sig) => (
+            <div class="rounded-2xl p-6 bg-papier border border-filet space-y-2">
+              <p
+                class:list={[
+                  'font-serif italic text-xl font-semibold',
+                  sig.accent === 'emeraude' ? 'text-emeraude' : 'text-cerise',
+                ]}
+              >
+                {sig.name}
               </p>
-              <p class="mt-6 pt-4 border-t border-filet text-xs font-semibold text-cerise uppercase tracking-[0.12em]">
-                Lire l’article ({post.data.readingTime} min) →
+              <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-encre">
+                {sig.frenchLabel}
               </p>
-            </Card>
+              <p class="text-sm text-encre-corps leading-relaxed">{sig.description}</p>
+            </div>
           ))}
         </div>
       </div>
     </Container>
-  </Section>
+  </section>
 
-  <!-- 05 · Contact avec motif rayures + zone calme officielle -->
-  <Section id="contact" surface="papier">
-    <Container>
-      <PatternBand pattern="stripes" calmSurface="citron" data-reveal>
-        <div class="max-w-[680px] mx-auto text-center space-y-5">
-          <p class="text-xs uppercase tracking-[0.16em] text-cerise font-semibold">
-            Prêt à clarifier votre prochaine saison ?
-          </p>
-          <h2 class="font-serif text-4xl sm:text-5xl leading-[1.06] text-cerise">
-            Osez <span class="italic">éclore.</span>
-          </h2>
-          <p class="text-base text-cerise/90 leading-relaxed max-w-[50ch] mx-auto">
-            Un premier échange de 30 minutes pour poser vos enjeux, identifier les leviers
-            prioritaires et voir comment la méthode CTB peut soutenir votre développement.
-          </p>
-          <div class="pt-3 flex flex-wrap items-center justify-center gap-4">
-            <Button href={`mailto:${SITE_META.email}?subject=Premier%20%C3%A9change%20BLOOM`} variant="primary" size="lg">
-              Écrire à {SITE_META.founder}
-            </Button>
-            <Button href="/design-system" variant="outline" size="lg" class="bg-citron-givre/40 border-cerise/40">
-              Explorer le Design System
-            </Button>
+  <!-- SECTION 7 : ÉTUDES DE CAS (Preuve & SEO) -->
+  {caseStudies.length > 0 && (
+    <section class="py-18 md:py-22 bg-papier">
+      <Container class="space-y-10">
+        <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+          <div class="max-w-2xl space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-emeraude">
+              ÉTUDES DE CAS
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.12] text-encre">
+              Des trajectoires clarifiées et mesurables.
+            </h2>
           </div>
+          <Button href="/etudes-de-cas" variant="ghost">
+            Voir toutes les études de cas →
+          </Button>
         </div>
-      </PatternBand>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" data-reveal data-reveal-delay="1">
+          {caseStudies.map((study) => (
+            <Card href={`/etudes-de-cas/${study.id}`} surface="blanc" padding="lg" class="justify-between gap-6">
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-encre-meta">
+                  <span class="text-emeraude font-semibold">{study.data.territory}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{study.data.sector}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{study.data.duration}</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold leading-snug text-encre group-hover:text-cerise transition-colors">
+                  {study.data.title}
+                </h3>
+                <p class="text-sm text-encre-corps leading-relaxed">{study.data.description}</p>
+              </div>
+
+              <div class="pt-5 border-t border-filet grid grid-cols-3 gap-4">
+                {study.data.metrics.map((m) => (
+                  <div>
+                    <p class="font-serif text-2xl sm:text-3xl font-semibold text-cerise leading-none tabular-nums">
+                      {m.value}
+                    </p>
+                    <p class="mt-1 text-[11px] text-encre-meta leading-snug">{m.label}</p>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          ))}
+        </div>
+      </Container>
+    </section>
+  )}
+
+  <!-- SECTION 8 : FAQ STRATÉGIQUE -->
+  <section class="py-18 md:py-24 bg-blanc border-y border-filet">
+    <Container size="narrow" class="space-y-10">
+      <div class="max-w-2xl space-y-3" data-reveal>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cerise">
+          QUESTIONS FRÉQUENTES
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.12] text-encre">
+          Lever les doutes avant d’en parler ensemble.
+        </h2>
+      </div>
+
+      <div data-reveal data-reveal-delay="1">
+        <FaqAccordion items={HOME_FAQ} />
+      </div>
     </Container>
-  </Section>
+  </section>
+
+  <!-- SECTION 9 : BLOOM LE CLUB (Blog SEO zéro-pill + 6 rubriques) -->
+  <section class="py-18 md:py-24 bg-papier">
+    <Container class="space-y-10">
+      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+        <div class="max-w-2xl space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-cerise">
+            WELCOME TO BLOOM LE CLUB
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.12] text-encre">
+            Le club éditorial de celles et ceux qui font grandir leurs projets.
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <Button href="/blog" variant="primary" size="md">
+            Lire les articles du Club →
+          </Button>
+          <Button href={SITE_META.instagram} target="_blank" variant="outline" size="md">
+            @{SITE_META.instagramHandle} ↗
+          </Button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-reveal data-reveal-delay="1">
+        {posts.map((post) => (
+          <Card href={`/blog/${post.id}`} surface="blanc" padding="md" class="justify-between gap-6">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-encre-meta">
+                <span class={post.data.accent === 'cerise' ? 'text-cerise font-semibold' : 'text-emeraude font-semibold'}>
+                  {post.data.rubric}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>{post.data.category}</span>
+                <span aria-hidden="true">·</span>
+                <span>{post.data.readingTime} min</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold leading-snug text-encre group-hover:text-cerise transition-colors">
+                {post.data.title}
+              </h3>
+              <p class="text-sm text-encre-corps leading-relaxed">{post.data.description}</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-cerise underline underline-offset-4">
+              Lire l’article →
+            </span>
+          </Card>
+        ))}
+      </div>
+
+      <div class="space-y-4 pt-2" data-reveal>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-encre-meta">
+          Les rubriques éditoriales &amp; communautaires
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          {previewRubrics.map((r) => (
+            <a
+              href="/blog#rubriques"
+              class:list={[
+                'rounded-2xl p-4 border transition-transform duration-150 hover:-translate-y-0.5',
+                r.accent === 'emeraude'
+                  ? 'bg-emeraude-soft border-emeraude/15'
+                  : r.accent === 'cerise'
+                    ? 'bg-cerise-soft border-cerise/15'
+                    : 'bg-citron-soft border-cerise/15',
+              ]}
+            >
+              <p class="font-serif italic text-base font-semibold leading-snug text-encre">
+                {r.name}
+              </p>
+              <p class="text-xs text-encre-corps mt-1">{r.subtitle}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- SECTION 10 : FINAL CTA -->
+  <FinalCta
+    heading="Un cap à clarifier ou besoin d’un bras droit décisionnel ?"
+    body="Une première conversation suffit souvent à faire germer la suite."
+    variant="cerise"
+  />
 </BaseLayout>

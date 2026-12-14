@@ -2,7 +2,7 @@
 interface Props {
   href?: string;
   type?: 'button' | 'submit' | 'reset';
-  variant?: 'primary' | 'citron' | 'emeraude' | 'outline' | 'outline-light' | 'ghost';
+  variant?: 'primary' | 'citron' | 'emeraude' | 'blanc' | 'outline' | 'outline-light' | 'ghost';
   size?: 'sm' | 'md' | 'lg';
   class?: string;
   target?: '_blank' | '_self';
@@ -23,19 +23,21 @@ const variantClasses = {
   primary: 'bg-cerise text-citron-givre hover:bg-cerise-hover border border-cerise',
   citron: 'bg-citron-givre text-cerise hover:bg-citron-hover border border-citron-givre',
   emeraude: 'bg-emeraude text-blanc hover:bg-emeraude-hover border border-emeraude',
-  outline: 'bg-transparent text-cerise border border-filet-fort hover:border-cerise hover:bg-papier-alt',
+  blanc: 'bg-blanc text-emeraude hover:bg-papier border border-blanc',
+  outline: 'bg-transparent text-encre border border-filet-fort hover:border-cerise hover:text-cerise',
   'outline-light': 'bg-transparent text-papier border border-rose-givre/55 hover:bg-cerise-hover',
-  ghost: 'bg-transparent text-cerise hover:underline underline-offset-4 border border-transparent px-0',
+  ghost: 'bg-transparent text-cerise hover:opacity-80 underline underline-offset-4 border border-transparent px-0',
 };
 
 const sizeClasses = {
-  sm: 'px-3.5 py-2 text-xs',
+  sm: 'px-4 py-2 text-xs',
   md: 'px-5 py-2.5 text-sm',
-  lg: 'px-6 py-3.5 text-sm',
+  lg: 'px-7 py-3.5 text-sm',
 };
 
 const classes = [
-  'inline-flex items-center justify-center gap-2 font-semibold tracking-[0.01em] transition-colors duration-150 whitespace-nowrap cursor-pointer',
+  'inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 whitespace-nowrap cursor-pointer active:scale-[0.98]',
+  variant !== 'ghost' ? 'rounded-full' : '',
   variantClasses[variant],
   variant !== 'ghost' ? sizeClasses[size] : 'text-sm py-1',
   className,
