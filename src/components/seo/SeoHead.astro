@@ -1,0 +1,128 @@
+---
+import { SITE_META } from '../../data/brand';
+import type { Locale } from '../../i18n';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: Locale;
+  canonical?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  noindex?: boolean;
+  publishedAt?: Date;
+  updatedAt?: Date;
+  author?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  alternatePaths?: Partial<Record<Locale, string>>;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title = SITE_META.defaultTitle,
+  description = SITE_META.defaultDescription,
+  lang = 'fr',
+  canonical,
+  ogType = 'website',
+  ogImage,
+  noindex = false,
+  publishedAt,
+  updatedAt,
+  author = SITE_META.founder,
+  breadcrumbs,
+  alternatePaths,
+  jsonLd,
+} = Astro.props;
+
+const siteBase = Astro.site ?? new URL('https://bloom-conseil.fr');
+const canonicalUrl = canonical
+  ? new URL(canonical, siteBase).toString()
+  : new URL(Astro.url.pathname, siteBase).toString();
+
+const ogImageUrl = ogImage ? new URL(ogImage, siteBase).toString() : undefined;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE_META.brandName,
+  description: SITE_META.defaultDescription,
+  url: siteBase.toString(),
+  founder: {
+    '@type': 'Person',
+    name: SITE_META.founder,
+  },
+  sameAs: [SITE_META.instagram],
+};
+
+const breadcrumbSchema = breadcrumbs?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: item.name,
+        item: new URL(item.url, siteBase).toString(),
+      })),
+    }
+  : null;
+
+const extraSchemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const schemas = [
+  organizationSchema,
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+  ...extraSchemas,
+];
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#720D35" />
+
+{noindex ? (
+  <meta name="robots" content="noindex, nofollow" />
+) : (
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+)}
+
+{alternatePaths &&
+  Object.entries(alternatePaths).map(([altLang, path]) => (
+    <link rel="alternate" hreflang={altLang} href={new URL(path, siteBase).toString()} />
+  ))}
+<link rel="alternate" hreflang={lang} href={canonicalUrl} />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content={SITE_META.brandName} />
+<meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+{ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+{ogType === 'article' && publishedAt && (
+  <meta property="article:published_time" content={publishedAt.toISOString()} />
+)}
+{ogType === 'article' && updatedAt && (
+  <meta property="article:modified_time" content={updatedAt.toISOString()} />
+)}
+{ogType === 'article' && author && <meta property="article:author" content={author} />}
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+
+<!-- Structured Data (JSON-LD) -->
+{schemas.map((schema) => (
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

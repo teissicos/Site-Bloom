@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/ui/Section.astro';
+import Container from '../../components/ui/Container.astro';
+import EditorialHeading from '../../components/ui/EditorialHeading.astro';
+import Card from '../../components/ui/Card.astro';
+import Badge from '../../components/ui/Badge.astro';
+import { SITE_META } from '../../data/brand';
+import { formatDate, getDictionary } from '../../i18n';
+
+const t = getDictionary('fr');
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === 'fr')).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
+);
+
+const breadcrumbs = [
+  { name: 'Accueil', url: '/' },
+  { name: 'Blog', url: '/blog' },
+];
+---
+
+<BaseLayout
+  title={`Blog — ${SITE_META.brandName}`}
+  description={t.blog.description}
+  breadcrumbs={breadcrumbs}
+>
+  <Section surface="cerise" padding="md" bordered={false}>
+    <Container>
+      <EditorialHeading
+        as="h1"
+        tone="dark"
+        kicker={t.blog.kicker}
+        title={t.blog.title}
+        accent={t.blog.titleAccent}
+        lead={t.blog.description}
+      />
+    </Container>
+  </Section>
+  <div class="h-2.5 w-full bg-framboise" aria-hidden="true" />
+
+  <Section surface="papier">
+    <Container>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        {posts.map((post) => (
+          <Card href={`/blog/${post.id}`} surface="blanc" padding="lg">
+            <div class="flex items-center justify-between gap-3 text-xs text-encre-meta mb-4">
+              <Badge tone="papier">{post.data.category}</Badge>
+              <time datetime={post.data.publishedAt.toISOString()}>
+                {formatDate(post.data.publishedAt)}
+              </time>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl leading-snug text-cerise group-hover:text-emeraude transition-colors">
+              {post.data.title}
+            </h2>
+            <p class="mt-3 text-sm text-encre-corps leading-relaxed flex-1">
+              {post.data.description}
+            </p>
+            <div class="mt-6 pt-4 border-t border-filet flex items-center justify-between text-xs">
+              <span class="font-semibold text-cerise uppercase tracking-[0.12em]">
+                {t.blog.readMore} →
+              </span>
+              <span class="text-encre-meta">{post.data.readingTime} {t.blog.readingTime}</span>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>

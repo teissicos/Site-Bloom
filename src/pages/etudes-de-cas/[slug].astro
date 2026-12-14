@@ -1,0 +1,78 @@
+---
+import { getCollection, render } from 'astro:content';
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+import { SITE_META } from '../../data/brand';
+
+export async function getStaticPaths() {
+  const studies = await getCollection('etudesDeCas', ({ data }) => !data.draft && data.lang === 'fr');
+  return studies.map((study) => ({
+    params: { slug: study.id },
+    props: { study },
+  }));
+}
+
+const { study } = Astro.props;
+const { Content } = await render(study);
+
+const breadcrumbs = [
+  { name: 'Accueil', url: '/' },
+  { name: 'Études de cas', url: '/etudes-de-cas' },
+  { name: study.data.title, url: `/etudes-de-cas/${study.id}` },
+];
+
+const caseStudySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: study.data.title,
+  description: study.data.description,
+  datePublished: study.data.publishedAt.toISOString(),
+  dateModified: (study.data.updatedAt ?? study.data.publishedAt).toISOString(),
+  inLanguage: 'fr-FR',
+  author: {
+    '@type': 'Person',
+    name: SITE_META.founder,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_META.brandName,
+  },
+};
+---
+
+<EditorialLayout
+  title={study.data.title}
+  description={study.data.description}
+  kicker={`Étude de cas · ${study.data.client}`}
+  publishedAt={study.data.publishedAt}
+  updatedAt={study.data.updatedAt}
+  category={study.data.territory}
+  tags={study.data.tags}
+  backHref="/etudes-de-cas"
+  backLabel="Toutes les études de cas"
+  breadcrumbs={breadcrumbs}
+  jsonLd={caseStudySchema}
+>
+  <div
+    slot="meta-band"
+    class="max-w-[68ch] mx-auto mb-10 grid grid-cols-2 sm:grid-cols-4 border border-filet bg-papier divide-y sm:divide-y-0 sm:divide-x divide-filet text-xs"
+  >
+    <div class="p-4">
+      <p class="uppercase tracking-[0.12em] text-encre-meta">Client</p>
+      <p class="mt-1 font-semibold text-cerise">{study.data.client}</p>
+    </div>
+    <div class="p-4">
+      <p class="uppercase tracking-[0.12em] text-encre-meta">Secteur</p>
+      <p class="mt-1 font-semibold text-encre">{study.data.sector}</p>
+    </div>
+    <div class="p-4">
+      <p class="uppercase tracking-[0.12em] text-encre-meta">Territoire</p>
+      <p class="mt-1 font-semibold text-emeraude">{study.data.territory}</p>
+    </div>
+    <div class="p-4">
+      <p class="uppercase tracking-[0.12em] text-encre-meta">Durée</p>
+      <p class="mt-1 font-semibold text-encre">{study.data.duration}</p>
+    </div>
+  </div>
+
+  <Content />
+</EditorialLayout>

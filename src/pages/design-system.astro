@@ -1,0 +1,381 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import Container from '../components/ui/Container.astro';
+import EditorialHeading from '../components/ui/EditorialHeading.astro';
+import Button from '../components/ui/Button.astro';
+import Badge from '../components/ui/Badge.astro';
+import Callout from '../components/ui/Callout.astro';
+import Card from '../components/ui/Card.astro';
+import KeyMetrics from '../components/ui/KeyMetrics.astro';
+import PatternBand from '../components/ui/PatternBand.astro';
+import BloomLogo from '../components/brand/BloomLogo.astro';
+import FruitMark from '../components/brand/FruitMark.astro';
+import { BRAND_COLORS, SITE_META } from '../data/brand';
+
+const mainColors = BRAND_COLORS.filter((c) => c.role === 'principale');
+const annexColors = BRAND_COLORS.filter((c) => c.role === 'annexe');
+const reserveColors = BRAND_COLORS.filter((c) => c.role === 'reserve');
+---
+
+<BaseLayout
+  title={`Design System — ${SITE_META.brandName}`}
+  description="Catalogue vivant du Design System technique BLOOM (tokens Tailwind v4, polices auto-hébergées, logo Club plus rond et primitives UI Astro)."
+  noindex={true}
+>
+  <Section surface="cerise" padding="md" bordered={false}>
+    <Container>
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-10 border-b border-framboise/50 text-xs uppercase tracking-[0.14em] text-citron-givre">
+        <span>BLOOM · Design System Technique</span>
+        <span>noindex · synchronisé avec teissicos/Design-system</span>
+      </div>
+      <EditorialHeading
+        as="h1"
+        tone="dark"
+        kicker="Catalogue vivant · Astro + Tailwind v4"
+        title="Tokens, surfaces et"
+        accent="primitives UI."
+        lead="Toutes les briques visuelles réutilisables de Site-Bloom : 0 Ko de JavaScript par défaut, polices auto-hébergées et contrastes WCAG AA intégrés."
+      />
+    </Container>
+  </Section>
+  <div class="h-2.5 w-full bg-framboise" aria-hidden="true" />
+
+  <!-- 01 · Palette Deep Winter (click-to-copy) -->
+  <Section surface="blanc">
+    <Container>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <EditorialHeading
+          kicker="01 / Tokens couleur · Palette Deep Winter"
+          title="La couleur donne"
+          accent="le ton."
+          lead="Cliquez sur n’importe quelle nuance pour copier sa valeur HEX ou son token CSS Tailwind v4."
+        />
+        <div class="inline-flex border border-filet bg-papier p-1 self-start md:self-auto" role="group" aria-label="Format de copie">
+          <button
+            type="button"
+            data-copy-mode="hex"
+            aria-pressed="true"
+            class="px-3.5 py-1.5 text-xs font-medium bg-cerise text-citron-givre cursor-pointer"
+          >
+            Copier HEX
+          </button>
+          <button
+            type="button"
+            data-copy-mode="token"
+            aria-pressed="false"
+            class="px-3.5 py-1.5 text-xs font-medium text-encre-douce hover:text-cerise cursor-pointer"
+          >
+            Copier Token CSS
+          </button>
+        </div>
+      </div>
+
+      {[
+        { label: 'Les quatre couleurs principales', list: mainColors },
+        { label: 'Les quatre couleurs annexes', list: annexColors },
+        { label: 'Réserves monochromes', list: reserveColors },
+      ].map((group) => (
+        <div class="mt-10">
+          <h3 class="font-sans text-sm font-semibold text-cerise mb-4">{group.label}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {group.list.map((color) => {
+              const isLight =
+                color.id === 'rose-givre' || color.id === 'citron-givre' || color.id === 'blanc';
+              return (
+                <button
+                  type="button"
+                  data-swatch
+                  data-hex={color.hex}
+                  data-token={`var(${color.token})`}
+                  class="text-left border border-filet bg-blanc hover:border-cerise/60 transition-colors cursor-pointer group flex flex-col"
+                >
+                  <div
+                    class="h-24 w-full p-3 flex items-end justify-end border-b border-filet/50"
+                    style={`background-color: ${color.hex};`}
+                  >
+                    <span
+                      data-swatch-label
+                      class:list={[
+                        'text-[11px] font-mono px-2 py-1 font-medium',
+                        isLight ? 'bg-cerise/90 text-citron-givre' : 'bg-noir/40 text-blanc',
+                      ]}
+                    >
+                      {color.hex}
+                    </span>
+                  </div>
+                  <div class="p-4 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-baseline justify-between gap-2">
+                        <p class="text-sm font-semibold text-encre">{color.name}</p>
+                        <code class="text-[11px] text-encre-meta">{color.token}</code>
+                      </div>
+                      <p class="mt-1 text-xs text-encre-meta">{color.mood}</p>
+                    </div>
+                    <p class="mt-3 pt-2.5 border-t border-filet/70 text-xs text-encre-corps leading-relaxed">
+                      {color.usage}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </Container>
+  </Section>
+
+  <!-- 02 · Typographie auto-hébergée -->
+  <Section surface="papier">
+    <Container>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <EditorialHeading
+          kicker="02 / Typographie auto-hébergée (@fontsource)"
+          title="Quatre voix,"
+          accent="zéro requête externe."
+        />
+        <input
+          id="ds-specimen-input"
+          type="text"
+          value="Révéler ce qui est déjà là."
+          aria-label="Phrase d’essai typographique"
+          class="px-3.5 py-2 text-sm bg-blanc border border-filet text-encre w-full sm:w-72 focus:outline-none focus:border-cerise"
+        />
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Card surface="blanc" padding="lg">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-encre-meta mb-2">
+            Cormorant Garamond · --font-serif · Titres & italiques éditoriaux
+          </p>
+          <p data-specimen class="font-serif text-4xl text-cerise leading-tight">
+            Révéler ce qui est déjà là.
+          </p>
+          <p data-specimen class="mt-2 font-serif text-3xl italic text-emeraude leading-tight">
+            Révéler ce qui est déjà là.
+          </p>
+        </Card>
+
+        <Card surface="blanc" padding="lg">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-encre-meta mb-2">
+            DM Sans Variable · --font-sans · Corps, UI & baseline
+          </p>
+          <p data-specimen class="font-sans text-lg font-medium text-encre leading-relaxed">
+            Révéler ce qui est déjà là.
+          </p>
+          <p class="mt-2 text-sm text-encre-corps leading-relaxed">
+            Lecture longue optimisée à 68 caractères par ligne, chiffres tabulaires et contraste élevé sur fond Papier (#F9F6F9) ou Blanc (#FFFFFF).
+          </p>
+        </Card>
+
+        <Card surface="blanc" padding="lg">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-encre-meta mb-2">
+            Fraunces Variable · --font-display · Réservée au logo Club plus rond
+          </p>
+          <p class="font-logo-fraunces text-5xl text-cerise tracking-tight">bloom</p>
+          <p class="mt-2 text-xs text-encre-meta">
+            SOFT 100 · WONK 1 · opsz 144 · weight 900 — ne jamais recomposer le logo sans les fruits.
+          </p>
+        </Card>
+
+        <Card surface="blanc" padding="lg">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-encre-meta mb-2">
+            Pinyon Script · --font-script · Accent ponctuel uniquement
+          </p>
+          <p data-specimen class="text-4xl text-emeraude leading-snug" style="font-family: var(--font-script);">
+            Révéler ce qui est déjà là.
+          </p>
+        </Card>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- 03 · Logo & seuils de lisibilité -->
+  <Section surface="blanc">
+    <Container>
+      <EditorialHeading
+        kicker="03 / Signature & règles de taille"
+        title="Club plus rond"
+        accent="en SVG pur."
+        lead="Seuils officiels : ≥ 200 px avec baseline, 100–199 px sans baseline, 32–99 px duo Cherry & Olive, < 32 px fruit seul."
+      />
+
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card surface="papier" padding="lg" class="justify-between gap-6">
+          <div class="flex items-center justify-between gap-4">
+            <p class="text-sm font-semibold text-cerise">Zone de respiration (1× l)</p>
+            <Badge tone="cerise">≥ 200 px · avec baseline</Badge>
+          </div>
+          <div class="bg-blanc border border-filet p-8 flex items-center justify-center">
+            <BloomLogo
+              inkColor="#720D35"
+              oliveColor="#D42F70"
+              bgColor="#FFFFFF"
+              withBaseline={true}
+              showRespirationGuide={true}
+              class="w-full max-w-[270px] h-auto"
+            />
+          </div>
+        </Card>
+
+        <Card surface="papier" padding="lg" class="justify-between gap-6">
+          <div class="flex items-center justify-between gap-4">
+            <p class="text-sm font-semibold text-cerise">Déclinaisons de taille</p>
+            <Badge tone="emeraude">0 Ko JS</Badge>
+          </div>
+          <div class="grid grid-cols-3 gap-4">
+            <div class="bg-blanc border border-filet p-5 flex flex-col items-center justify-between gap-4 text-center">
+              <BloomLogo inkColor="#720D35" oliveColor="#D42F70" bgColor="#FFFFFF" withBaseline={false} class="w-[104px] h-auto" />
+              <span class="text-[11px] text-encre-meta">100–199 px · Header</span>
+            </div>
+            <div class="bg-rose-givre border border-filet p-5 flex flex-col items-center justify-between gap-4 text-center">
+              <FruitMark variant="duo" oliveColor="#D42F70" cherryColor="#720D35" bgColor="#EBC7DE" class="w-16 h-auto" />
+              <span class="text-[11px] text-cerise">32–99 px · Duo</span>
+            </div>
+            <div class="bg-cerise p-5 flex flex-col items-center justify-between gap-4 text-center">
+              <FruitMark variant="cherry" cherryColor="#F2E66D" bgColor="#720D35" class="w-9 h-auto" />
+              <span class="text-[11px] text-citron-givre">&lt; 32 px · Favicon</span>
+            </div>
+          </div>
+        </Card>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- 04 · Primitives UI -->
+  <Section surface="papier">
+    <Container>
+      <EditorialHeading
+        kicker="04 / Primitives UI"
+        title="Boutons, badges,"
+        accent="callouts & motifs."
+      />
+
+      <div class="mt-10 space-y-10">
+        <!-- Buttons -->
+        <Card surface="blanc" padding="lg">
+          <p class="text-xs uppercase tracking-[0.14em] text-encre-meta mb-5">Boutons — angles vifs</p>
+          <div class="flex flex-wrap items-center gap-4">
+            <Button variant="primary">Primary Cerise</Button>
+            <Button variant="emeraude">Action Émeraude</Button>
+            <Button variant="outline">Outline Filet</Button>
+            <Button variant="ghost">Lien Ghost →</Button>
+          </div>
+          <div class="mt-6 bg-cerise p-6 flex flex-wrap items-center gap-4">
+            <Button variant="citron">Citron sur sombre</Button>
+            <Button variant="outline-light">Outline sur sombre</Button>
+          </div>
+        </Card>
+
+        <!-- Badges -->
+        <Card surface="blanc" padding="lg">
+          <p class="text-xs uppercase tracking-[0.14em] text-encre-meta mb-5">Badges & étiquettes</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <Badge tone="papier">Papier</Badge>
+            <Badge tone="cerise">Cerise noire</Badge>
+            <Badge tone="emeraude">Émeraude</Badge>
+            <Badge tone="citron">Citron givré</Badge>
+            <Badge tone="framboise">Framboise</Badge>
+            <Badge tone="rose">Rose givré</Badge>
+          </div>
+        </Card>
+
+        <!-- Callouts & KeyMetrics -->
+        <div>
+          <p class="text-xs uppercase tracking-[0.14em] text-encre-meta mb-4">
+            Blocs éditoriaux MDX (Callout & KeyMetrics)
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Callout tone="citron" kicker="La grande idée" title="Chaque entreprise a sa graine." class="!my-0">
+              Utilisable directement dans les pages Astro comme dans les articles <code class="font-mono text-xs px-1 py-0.5 bg-cerise/10">.mdx</code>.
+            </Callout>
+            <Callout tone="emeraude" kicker="Vision transversale" title="Relier plutôt que traiter en silos." class="!my-0">
+              Contraste WCAG AA garanti automatiquement par le composant.
+            </Callout>
+          </div>
+
+          <KeyMetrics
+            tone="cerise"
+            items={[
+              { value: '0 Ko', label: 'JS runtime par défaut' },
+              { value: '100 %', label: 'Polices auto-hébergées' },
+              { value: 'WCAG AA', label: 'Surfaces pré-validées' },
+            ]}
+          />
+        </div>
+
+        <!-- Motifs -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <PatternBand pattern="checkerboard" />
+          <PatternBand pattern="stripes" calmSurface="citron">
+            <div class="text-center space-y-2 py-6">
+              <p class="text-xs uppercase tracking-[0.14em] text-cerise font-semibold">
+                Zone calme obligatoire
+              </p>
+              <p class="font-serif text-3xl text-cerise">
+                Deux énergies. <span class="italic">Un même élan.</span>
+              </p>
+            </div>
+          </PatternBand>
+        </div>
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>
+
+<script>
+  function initDesignSystemPage() {
+    let copyMode: 'hex' | 'token' = 'hex';
+
+    const modeButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy-mode]');
+    const swatches = document.querySelectorAll<HTMLButtonElement>('[data-swatch]');
+
+    const refreshLabels = () => {
+      swatches.forEach((btn) => {
+        const label = btn.querySelector('[data-swatch-label]');
+        if (!label) return;
+        label.textContent = copyMode === 'hex' ? (btn.dataset.hex ?? '') : (btn.dataset.token ?? '');
+      });
+    };
+
+    modeButtons.forEach((btn) => {
+      btn.onclick = () => {
+        copyMode = (btn.dataset.copyMode as 'hex' | 'token') || 'hex';
+        modeButtons.forEach((other) => {
+          const active = other === btn;
+          other.setAttribute('aria-pressed', String(active));
+          other.className = active
+            ? 'px-3.5 py-1.5 text-xs font-medium bg-cerise text-citron-givre cursor-pointer'
+            : 'px-3.5 py-1.5 text-xs font-medium text-encre-douce hover:text-cerise cursor-pointer';
+        });
+        refreshLabels();
+      };
+    });
+
+    swatches.forEach((btn) => {
+      btn.onclick = () => {
+        const value = copyMode === 'hex' ? (btn.dataset.hex ?? '') : (btn.dataset.token ?? '');
+        navigator.clipboard?.writeText(value).catch(() => {});
+        const label = btn.querySelector('[data-swatch-label]');
+        if (label) {
+          label.textContent = 'Copié ✓';
+          window.setTimeout(refreshLabels, 1400);
+        }
+      };
+    });
+
+    const input = document.getElementById('ds-specimen-input') as HTMLInputElement | null;
+    const specimens = document.querySelectorAll<HTMLElement>('[data-specimen]');
+    if (input && specimens.length) {
+      input.oninput = () => {
+        const text = input.value.trim() || 'Révéler ce qui est déjà là.';
+        specimens.forEach((el) => {
+          el.textContent = text;
+        });
+      };
+    }
+  }
+
+  initDesignSystemPage();
+  document.addEventListener('astro:page-load', initDesignSystemPage);
+</script>

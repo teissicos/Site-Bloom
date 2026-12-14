@@ -1,0 +1,97 @@
+---
+import BloomLogo from '../brand/BloomLogo.astro';
+import { SITE_META } from '../../data/brand';
+import { getDictionary, type Locale } from '../../i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'fr' } = Astro.props;
+const t = getDictionary(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-filet bg-papier">
+  <div class="max-w-[1180px] mx-auto px-6 pt-16 pb-12">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-filet">
+      <div class="md:col-span-5 space-y-4">
+        <a href="/" aria-label="BLOOM — Accueil" class="inline-block">
+          <BloomLogo
+            inkColor="#720D35"
+            oliveColor="#D42F70"
+            bgColor="#F9F6F9"
+            withBaseline={true}
+            class="w-[205px] h-auto"
+          />
+        </a>
+        <p class="text-sm text-encre-corps leading-relaxed max-w-[38ch]">
+          {SITE_META.defaultDescription}
+        </p>
+      </div>
+
+      <div class="md:col-span-2 space-y-3">
+        <p class="text-xs uppercase tracking-[0.14em] text-encre-meta font-semibold">
+          {t.footer.navigation}
+        </p>
+        <ul class="space-y-2 text-sm text-encre-douce">
+          <li><a href="/#methode-ctb" class="hover:text-cerise transition-colors">{t.nav.method}</a></li>
+          <li><a href="/etudes-de-cas" class="hover:text-cerise transition-colors">{t.nav.caseStudies}</a></li>
+          <li><a href="/blog" class="hover:text-cerise transition-colors">{t.nav.blog}</a></li>
+          <li><a href="/design-system" class="hover:text-cerise transition-colors">{t.nav.designSystem}</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-2 space-y-3">
+        <p class="text-xs uppercase tracking-[0.14em] text-encre-meta font-semibold">
+          {t.footer.territories}
+        </p>
+        <ul class="space-y-2 text-sm text-encre-douce">
+          <li><a href="/#territoires" class="hover:text-cerise transition-colors">Your Business</a></li>
+          <li><a href="/#territoires" class="hover:text-cerise transition-colors">Yourself</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3 space-y-3">
+        <p class="text-xs uppercase tracking-[0.14em] text-encre-meta font-semibold">
+          {t.footer.contact}
+        </p>
+        <div class="text-sm text-encre-corps space-y-1.5">
+          <p class="font-semibold text-cerise">{SITE_META.founder}</p>
+          <p>{SITE_META.tagline}</p>
+          <p>
+            <a href={`mailto:${SITE_META.email}`} class="text-cerise hover:underline underline-offset-4">
+              {SITE_META.email}
+            </a>
+          </p>
+          <p>
+            <a
+              href={SITE_META.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-emeraude hover:underline underline-offset-4"
+            >
+              @{SITE_META.instagramHandle}
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-encre-meta">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-semibold text-cerise">{SITE_META.brandName}</span>
+        <span aria-hidden="true">·</span>
+        <span>{SITE_META.baseline}</span>
+        <span aria-hidden="true">·</span>
+        <span>© {year} {SITE_META.founder}. {t.footer.rights}</span>
+      </div>
+      <a
+        href="#top"
+        class="inline-flex items-center gap-1.5 text-cerise font-medium hover:underline underline-offset-4 whitespace-nowrap"
+      >
+        {t.footer.backToTop} ↑
+      </a>
+    </div>
+  </div>
+</footer>

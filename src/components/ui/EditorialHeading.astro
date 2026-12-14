@@ -1,0 +1,57 @@
+---
+interface Props {
+  as?: 'h1' | 'h2' | 'h3';
+  kicker?: string;
+  title: string;
+  accent?: string;
+  lead?: string;
+  tone?: 'light' | 'dark';
+  align?: 'left' | 'center';
+  class?: string;
+}
+
+const {
+  as: Tag = 'h2',
+  kicker,
+  title,
+  accent,
+  lead,
+  tone = 'light',
+  align = 'left',
+  class: className = '',
+} = Astro.props;
+
+const sizeClasses = {
+  h1: 'text-5xl sm:text-6xl lg:text-[4.5rem] leading-[1.02]',
+  h2: 'text-4xl sm:text-5xl lg:text-[3.35rem] leading-[1.06]',
+  h3: 'text-3xl sm:text-4xl leading-[1.1]',
+};
+
+const kickerColor = tone === 'dark' ? 'text-rose-givre' : 'text-encre-meta';
+const titleColor = tone === 'dark' ? 'text-citron-givre' : 'text-cerise';
+const accentColor = tone === 'dark' ? 'text-rose-givre' : 'text-emeraude';
+const leadColor = tone === 'dark' ? 'text-papier/90' : 'text-encre-corps';
+---
+
+<div class:list={[align === 'center' ? 'text-center mx-auto max-w-[720px]' : 'max-w-[760px]', className]}>
+  {kicker && (
+    <p class:list={['text-xs uppercase tracking-[0.14em] font-medium mb-3', kickerColor]}>
+      {kicker}
+    </p>
+  )}
+  <Tag class:list={['font-serif font-normal', sizeClasses[Tag], titleColor]}>
+    {title}{' '}
+    {accent && <span class:list={['italic', accentColor]}>{accent}</span>}
+  </Tag>
+  {lead && (
+    <p
+      class:list={[
+        'mt-4 text-base sm:text-[1.0625rem] leading-relaxed',
+        align === 'center' ? 'mx-auto max-w-[60ch]' : 'max-w-[64ch]',
+        leadColor,
+      ]}
+    >
+      {lead}
+    </p>
+  )}
+</div>

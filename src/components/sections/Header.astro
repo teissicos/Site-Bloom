@@ -1,0 +1,141 @@
+---
+import BloomLogo from '../brand/BloomLogo.astro';
+import Button from '../ui/Button.astro';
+import { getDictionary, type Locale } from '../../i18n';
+
+interface Props {
+  lang?: Locale;
+  showProgress?: boolean;
+}
+
+const { lang = 'fr', showProgress = true } = Astro.props;
+const t = getDictionary(lang);
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { href: '/#methode-ctb', label: t.nav.method, match: '/#methode-ctb' },
+  { href: '/etudes-de-cas', label: t.nav.caseStudies, match: '/etudes-de-cas' },
+  { href: '/blog', label: t.nav.blog, match: '/blog' },
+  { href: '/design-system', label: t.nav.designSystem, match: '/design-system' },
+];
+
+const isActive = (match: string) =>
+  match.startsWith('/#') ? false : pathname === match || pathname.startsWith(`${match}/`);
+---
+
+<header class="sticky top-0 z-50 bg-papier/95 backdrop-blur-sm border-b border-filet">
+  <div class="max-w-[1180px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+    <a
+      href="/"
+      class="whitespace-nowrap shrink-0 flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cerise"
+      aria-label="BLOOM — Accueil"
+    >
+      <BloomLogo
+        inkColor="#720D35"
+        oliveColor="#D42F70"
+        bgColor="#F9F6F9"
+        withBaseline={false}
+        class="w-[96px] h-auto"
+      />
+    </a>
+
+    <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-7 text-sm font-medium text-encre-douce">
+      {navItems.map((item) => {
+        const active = isActive(item.match);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'whitespace-nowrap shrink-0 py-1 border-b transition-colors duration-150',
+              active
+                ? 'text-cerise border-cerise'
+                : 'border-transparent hover:text-cerise hover:border-cerise/40',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-3 shrink-0">
+      <Button href="/#contact" variant="primary" size="sm">
+        {t.nav.cta}
+      </Button>
+
+      <button
+        id="bloom-mobile-menu-btn"
+        type="button"
+        class="md:hidden p-2 text-cerise hover:bg-papier-alt transition-colors cursor-pointer"
+        aria-label={t.nav.openMenu}
+        aria-expanded="false"
+        aria-controls="bloom-mobile-menu"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="square" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="bloom-mobile-menu"
+    aria-label="Navigation mobile"
+    hidden
+    class="md:hidden bg-papier border-t border-filet px-6 py-4 flex flex-col gap-1"
+  >
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        class:list={[
+          'py-2.5 text-sm font-medium border-b border-filet/60 last:border-b-0',
+          isActive(item.match) ? 'text-cerise' : 'text-encre-douce',
+        ]}
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
+
+  {showProgress && (
+    <div class="h-[2px] w-full bg-filet/60" aria-hidden="true">
+      <div id="bloom-scroll-progress" class="h-full bg-framboise w-0 transition-[width] duration-75" />
+    </div>
+  )}
+</header>
+
+<script>
+  function initHeader() {
+    const btn = document.getElementById('bloom-mobile-menu-btn');
+    const menu = document.getElementById('bloom-mobile-menu');
+
+    if (btn && menu) {
+      btn.onclick = () => {
+        const isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      };
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          menu.hidden = true;
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    const bar = document.getElementById('bloom-scroll-progress');
+    if (bar) {
+      const updateBar = () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+        bar.style.width = `${pct}%`;
+      };
+      updateBar();
+      window.addEventListener('scroll', updateBar, { passive: true });
+    }
+  }
+
+  initHeader();
+  document.addEventListener('astro:after-swap', initHeader);
+</script>

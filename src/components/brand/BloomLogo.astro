@@ -1,0 +1,147 @@
+---
+interface Props {
+  inkColor?: string;
+  oliveColor?: string;
+  bgColor?: string;
+  withBaseline?: boolean;
+  showRespirationGuide?: boolean;
+  class?: string;
+}
+
+const {
+  inkColor = '#720D35',
+  oliveColor = '#D42F70',
+  bgColor = '#F9F6F9',
+  withBaseline = false,
+  showRespirationGuide = false,
+  class: className = 'w-44 h-auto',
+} = Astro.props;
+
+const height = withBaseline ? 128 : 98;
+const viewBox = showRespirationGuide
+  ? `-26 -22 394 ${height + 44}`
+  : `0 0 342 ${height}`;
+---
+
+<svg
+  viewBox={viewBox}
+  class={className}
+  role="img"
+  aria-label={withBaseline ? 'bloom — your business, yourself' : 'bloom'}
+>
+  {showRespirationGuide && (
+    <g>
+      <rect
+        x="-22"
+        y="-18"
+        width="386"
+        height={height + 36}
+        fill="none"
+        stroke={inkColor}
+        stroke-opacity="0.45"
+        stroke-width="1.25"
+        stroke-dasharray="5 4"
+      />
+      <rect
+        x="4"
+        y="4"
+        width="334"
+        height={height - 8}
+        fill="none"
+        stroke={inkColor}
+        stroke-opacity="0.22"
+        stroke-width="1"
+      />
+      <line x1="-22" y1="-8" x2="4" y2="-8" stroke={inkColor} stroke-width="1.5" />
+      <text
+        x="-9"
+        y="-11"
+        text-anchor="middle"
+        fill={inkColor}
+        font-size="9.5"
+        font-family="DM Sans Variable, DM Sans, sans-serif"
+        font-weight="600"
+      >
+        1× l
+      </text>
+      <text
+        x="351"
+        y={height / 2 + 3}
+        text-anchor="middle"
+        fill={inkColor}
+        font-size="9.5"
+        font-family="DM Sans Variable, DM Sans, sans-serif"
+        font-weight="600"
+      >
+        1× l
+      </text>
+    </g>
+  )}
+
+  <text
+    x="10"
+    y="84"
+    fill={inkColor}
+    font-size="88"
+    font-weight="900"
+    letter-spacing="-5.5"
+    style="font-family: var(--font-display); font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;"
+  >
+    bl
+  </text>
+
+  <g transform="translate(105, 19) scale(0.92)">
+    <g transform="translate(0, 10) scale(0.92)">
+      <path
+        d="M 28 11 C 42 5, 58 14, 59 31 C 60 48, 46 65, 29 67 C 13 69, 2 57, 4 40 C 6 24, 15 16, 28 11 Z"
+        fill={oliveColor}
+      />
+      <ellipse
+        cx="31.5"
+        cy="36.5"
+        rx="7.2"
+        ry="11.2"
+        transform="rotate(24 31.5 36.5)"
+        fill={bgColor}
+      />
+    </g>
+    <g transform="translate(42, 0)">
+      <path
+        d="M 38 14 C 41 6, 45 2, 49 1 C 51 1, 52 3, 50.5 5.5 C 48 9, 45 12, 43.5 16 Z"
+        fill={inkColor}
+      />
+      <path
+        d="M 35 12 C 52 10, 66 22, 65 40 C 64 59, 48 73, 29 73 C 12 73, 1 60, 2 42 C 3 24, 18 14, 35 12 Z"
+        fill={inkColor}
+      />
+      <circle cx="43.5" cy="31" r="5.1" fill={bgColor} />
+    </g>
+  </g>
+
+  <text
+    x="211"
+    y="84"
+    fill={inkColor}
+    font-size="88"
+    font-weight="900"
+    letter-spacing="-3"
+    style="font-family: var(--font-display); font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;"
+  >
+    m
+  </text>
+
+  {withBaseline && (
+    <text
+      x="171"
+      y="114"
+      text-anchor="middle"
+      fill={inkColor}
+      font-size="13.5"
+      font-weight="600"
+      letter-spacing="0.25"
+      style="font-family: var(--font-sans);"
+    >
+      your business, yourself
+    </text>
+  )}
+</svg>

@@ -1,0 +1,65 @@
+---
+export type Surface =
+  | 'papier'
+  | 'blanc'
+  | 'cerise'
+  | 'emeraude'
+  | 'citron'
+  | 'rose'
+  | 'framboise'
+  | 'prune'
+  | 'petrole';
+
+interface Props {
+  id?: string;
+  surface?: Surface;
+  padding?: 'sm' | 'md' | 'lg' | 'none';
+  bordered?: boolean;
+  class?: string;
+}
+
+const {
+  id,
+  surface = 'papier',
+  padding = 'lg',
+  bordered = true,
+  class: className = '',
+} = Astro.props;
+
+const surfaceClasses: Record<Surface, string> = {
+  papier: 'bg-papier text-encre',
+  blanc: 'bg-blanc text-encre',
+  cerise: 'bg-cerise text-papier',
+  emeraude: 'bg-emeraude text-blanc',
+  citron: 'bg-citron-givre text-cerise',
+  rose: 'bg-rose-givre text-cerise',
+  framboise: 'bg-framboise text-blanc',
+  prune: 'bg-prune text-papier',
+  petrole: 'bg-petrole text-papier',
+};
+
+const paddingClasses = {
+  none: '',
+  sm: 'py-12 md:py-16',
+  md: 'py-16 md:py-22',
+  lg: 'py-20 md:py-28',
+};
+
+const borderClass =
+  bordered && (surface === 'papier' || surface === 'blanc')
+    ? 'border-t border-filet'
+    : '';
+---
+
+<section
+  id={id}
+  class:list={[
+    surfaceClasses[surface],
+    paddingClasses[padding],
+    borderClass,
+    'scroll-mt-16',
+    className,
+  ]}
+>
+  <slot />
+</section>

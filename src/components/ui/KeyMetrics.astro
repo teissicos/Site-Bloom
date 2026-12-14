@@ -1,0 +1,51 @@
+---
+interface Metric {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  items: Metric[];
+  tone?: 'papier' | 'cerise' | 'citron';
+  class?: string;
+}
+
+const { items, tone = 'papier', class: className = '' } = Astro.props;
+
+const styles = {
+  papier: {
+    wrap: 'bg-papier border border-filet divide-filet',
+    val: 'text-cerise',
+    label: 'text-encre-meta',
+  },
+  cerise: {
+    wrap: 'bg-cerise text-papier divide-rose-givre/20',
+    val: 'text-citron-givre',
+    label: 'text-rose-givre',
+  },
+  citron: {
+    wrap: 'bg-citron-givre text-cerise divide-cerise/20',
+    val: 'text-cerise',
+    label: 'text-cerise/80',
+  },
+}[tone];
+---
+
+<div
+  class:list={[
+    'not-prose my-8 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x',
+    styles.wrap,
+    className,
+  ]}
+>
+  {items.map((item) => (
+    <div class="p-6">
+      <p class:list={['font-serif text-4xl sm:text-[2.75rem] leading-none tabular-nums', styles.val]}>
+        {item.value}
+      </p>
+      <p class:list={['mt-2 text-xs uppercase tracking-[0.12em] font-medium', styles.label]}>
+        {item.label}
+      </p>
+    </div>
+  ))}
+</div>

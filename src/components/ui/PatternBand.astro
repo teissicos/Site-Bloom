@@ -1,0 +1,54 @@
+---
+import FruitMark from '../brand/FruitMark.astro';
+
+interface Props {
+  pattern?: 'stripes' | 'checkerboard';
+  calmSurface?: 'citron' | 'papier' | 'blanc' | 'cerise';
+  class?: string;
+}
+
+const {
+  pattern = 'stripes',
+  calmSurface = 'citron',
+  class: className = '',
+} = Astro.props;
+
+const calmClasses = {
+  citron: 'bg-citron-givre text-cerise',
+  papier: 'bg-papier text-encre',
+  blanc: 'bg-blanc text-encre',
+  cerise: 'bg-cerise text-papier',
+};
+---
+
+{pattern === 'stripes' ? (
+  <div
+    class:list={['p-5 sm:p-7 border border-filet', className]}
+    style="background-image: repeating-linear-gradient(90deg, #00745F 0 24px, #F2E66D 24px 48px);"
+  >
+    <div class:list={['w-full h-full px-7 py-9 sm:px-10 sm:py-12', calmClasses[calmSurface]]}>
+      <slot />
+    </div>
+  </div>
+) : (
+  <div class:list={['grid grid-cols-3 grid-rows-3 min-h-[260px] border border-filet overflow-hidden', className]}>
+    {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((idx) => {
+      const isPink = idx % 2 === 0;
+      return (
+        <div
+          class="flex items-center justify-center p-4"
+          style={`background-color: ${isPink ? '#D42F70' : '#00745F'};`}
+        >
+          <FruitMark
+            variant="duo"
+            oliveColor={isPink ? '#00745F' : '#F2E66D'}
+            cherryColor={isPink ? '#720D35' : '#F2E66D'}
+            bgColor={isPink ? '#D42F70' : '#00745F'}
+            class="w-14 sm:w-16 h-auto"
+            decorative={true}
+          />
+        </div>
+      );
+    })}
+  </div>
+)}

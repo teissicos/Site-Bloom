@@ -1,0 +1,96 @@
+---
+interface Props {
+  variant?: 'duo' | 'olive' | 'cherry';
+  oliveColor?: string;
+  cherryColor?: string;
+  bgColor?: string;
+  class?: string;
+  ariaLabel?: string;
+  decorative?: boolean;
+}
+
+const {
+  variant = 'duo',
+  oliveColor = '#00745F',
+  cherryColor = '#720D35',
+  bgColor = '#F9F6F9',
+  class: className = 'w-16 h-auto',
+  ariaLabel,
+  decorative = false,
+} = Astro.props;
+
+const defaultLabels = {
+  duo: 'Duo Cherry & Olive BLOOM',
+  olive: 'Fruit Olive BLOOM',
+  cherry: 'Fruit Cerise BLOOM',
+} as const;
+
+const a11yProps = decorative
+  ? { 'aria-hidden': 'true' as const }
+  : { role: 'img' as const, 'aria-label': ariaLabel ?? defaultLabels[variant] };
+---
+
+{variant === 'olive' && (
+  <svg viewBox="0 0 64 76" class={className} {...a11yProps}>
+    <g transform="translate(1, 3)">
+      <path
+        d="M 28 11 C 42 5, 58 14, 59 31 C 60 48, 46 65, 29 67 C 13 69, 2 57, 4 40 C 6 24, 15 16, 28 11 Z"
+        fill={oliveColor}
+      />
+      <ellipse
+        cx="31.5"
+        cy="36.5"
+        rx="7.2"
+        ry="11.2"
+        transform="rotate(24 31.5 36.5)"
+        fill={bgColor}
+      />
+    </g>
+  </svg>
+)}
+
+{variant === 'cherry' && (
+  <svg viewBox="0 0 70 78" class={className} {...a11yProps}>
+    <g transform="translate(2, 2)">
+      <path
+        d="M 38 14 C 41 6, 45 2, 49 1 C 51 1, 52 3, 50.5 5.5 C 48 9, 45 12, 43.5 16 Z"
+        fill={cherryColor}
+      />
+      <path
+        d="M 35 12 C 52 10, 66 22, 65 40 C 64 59, 48 73, 29 73 C 12 73, 1 60, 2 42 C 3 24, 18 14, 35 12 Z"
+        fill={cherryColor}
+      />
+      <circle cx="43.5" cy="31" r="5.1" fill={bgColor} />
+    </g>
+  </svg>
+)}
+
+{variant === 'duo' && (
+  <svg viewBox="0 0 116 80" class={className} {...a11yProps}>
+    <g transform="translate(2, 11) scale(0.94)">
+      <path
+        d="M 28 11 C 42 5, 58 14, 59 31 C 60 48, 46 65, 29 67 C 13 69, 2 57, 4 40 C 6 24, 15 16, 28 11 Z"
+        fill={oliveColor}
+      />
+      <ellipse
+        cx="31.5"
+        cy="36.5"
+        rx="7.2"
+        ry="11.2"
+        transform="rotate(24 31.5 36.5)"
+        fill={bgColor}
+      />
+    </g>
+    <g transform="translate(45, 3)">
+      <path
+        d="M 38 14 C 41 6, 45 2, 49 1 C 51 1, 52 3, 50.5 5.5 C 48 9, 45 12, 43.5 16 Z"
+        fill={cherryColor}
+      />
+      <path
+        d="M 35 12 C 52 10, 66 22, 65 40 C 64 59, 48 73, 29 73 C 12 73, 1 60, 2 42 C 3 24, 18 14, 35 12 Z"
+        fill={cherryColor}
+      />
+      <circle cx="43.5" cy="31" r="5.1" fill={bgColor} />
+    </g>
+  </svg>
+)}

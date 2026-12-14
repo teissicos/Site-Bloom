@@ -1,0 +1,27 @@
+---
+interface Props {
+  tone?: 'papier' | 'cerise' | 'emeraude' | 'citron' | 'framboise' | 'rose';
+  class?: string;
+}
+
+const { tone = 'papier', class: className = '' } = Astro.props;
+
+const toneClasses = {
+  papier: 'bg-papier border border-filet text-encre-douce',
+  cerise: 'bg-cerise text-citron-givre',
+  emeraude: 'bg-emeraude text-blanc',
+  citron: 'bg-citron-givre text-cerise',
+  framboise: 'bg-framboise text-blanc',
+  rose: 'bg-rose-givre text-cerise',
+};
+---
+
+<span
+  class:list={[
+    'inline-flex items-center px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em]',
+    toneClasses[tone],
+    className,
+  ]}
+>
+  <slot />
+</span>

@@ -1,0 +1,57 @@
+---
+interface Props {
+  tone?: 'citron' | 'emeraude' | 'framboise' | 'cerise' | 'papier';
+  kicker?: string;
+  title?: string;
+  class?: string;
+}
+
+const { tone = 'citron', kicker, title, class: className = '' } = Astro.props;
+
+const toneStyles = {
+  citron: {
+    box: 'bg-citron-givre text-cerise',
+    kicker: 'text-cerise font-semibold',
+    title: 'text-cerise',
+    body: 'text-cerise/90',
+  },
+  emeraude: {
+    box: 'bg-emeraude text-blanc',
+    kicker: 'text-citron-givre font-semibold',
+    title: 'text-citron-givre',
+    body: 'text-blanc/95',
+  },
+  framboise: {
+    box: 'bg-framboise text-blanc',
+    kicker: 'text-citron-givre font-semibold',
+    title: 'text-blanc',
+    body: 'text-blanc/95',
+  },
+  cerise: {
+    box: 'bg-cerise text-papier',
+    kicker: 'text-rose-givre font-semibold',
+    title: 'text-citron-givre',
+    body: 'text-papier/92',
+  },
+  papier: {
+    box: 'bg-papier border border-filet text-encre',
+    kicker: 'text-encre-meta font-semibold',
+    title: 'text-cerise',
+    body: 'text-encre-corps',
+  },
+};
+
+const s = toneStyles[tone];
+---
+
+<aside class:list={['not-prose px-7 py-7 md:px-10 md:py-9 my-8', s.box, className]}>
+  {kicker && (
+    <p class:list={['text-xs uppercase tracking-[0.14em] mb-2', s.kicker]}>{kicker}</p>
+  )}
+  {title && (
+    <p class:list={['font-serif text-2xl sm:text-3xl leading-snug', s.title]}>{title}</p>
+  )}
+  <div class:list={[title ? 'mt-3' : '', 'text-[15px] leading-relaxed', s.body]}>
+    <slot />
+  </div>
+</aside>

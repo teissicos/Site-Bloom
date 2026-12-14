@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/ui/Section.astro';
+import Container from '../../components/ui/Container.astro';
+import EditorialHeading from '../../components/ui/EditorialHeading.astro';
+import Card from '../../components/ui/Card.astro';
+import Badge from '../../components/ui/Badge.astro';
+import { SITE_META } from '../../data/brand';
+import { getDictionary } from '../../i18n';
+
+const t = getDictionary('fr');
+const studies = (
+  await getCollection('etudesDeCas', ({ data }) => !data.draft && data.lang === 'fr')
+).sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+
+const breadcrumbs = [
+  { name: 'Accueil', url: '/' },
+  { name: 'Études de cas', url: '/etudes-de-cas' },
+];
+---
+
+<BaseLayout
+  title={`Études de cas — ${SITE_META.brandName}`}
+  description={t.caseStudies.description}
+  breadcrumbs={breadcrumbs}
+>
+  <Section surface="cerise" padding="md" bordered={false}>
+    <Container>
+      <EditorialHeading
+        as="h1"
+        tone="dark"
+        kicker={t.caseStudies.kicker}
+        title={t.caseStudies.title}
+        accent={t.caseStudies.titleAccent}
+        lead={t.caseStudies.description}
+      />
+    </Container>
+  </Section>
+  <div class="h-2.5 w-full bg-framboise" aria-hidden="true" />
+
+  <Section surface="papier">
+    <Container>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        {studies.map((study) => (
+          <Card href={`/etudes-de-cas/${study.id}`} surface="blanc" padding="lg">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <Badge tone="emeraude">{study.data.territory}</Badge>
+              <span class="text-xs text-encre-meta">
+                {study.data.sector} · {study.data.duration}
+              </span>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl leading-snug text-cerise group-hover:text-emeraude transition-colors">
+              {study.data.title}
+            </h2>
+            <p class="mt-3 text-sm text-encre-corps leading-relaxed flex-1">
+              {study.data.description}
+            </p>
+            <div class="mt-6 pt-5 border-t border-filet grid grid-cols-3 gap-4">
+              {study.data.metrics.map((m) => (
+                <div>
+                  <p class="font-serif text-2xl text-cerise leading-none tabular-nums">{m.value}</p>
+                  <p class="mt-1 text-[11px] text-encre-meta leading-snug">{m.label}</p>
+                </div>
+              ))}
+            </div>
+          </Card>
+        ))}
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: 'primary' | 'citron' | 'emeraude' | 'outline' | 'outline-light' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+  target?: '_blank' | '_self';
+  ariaLabel?: string;
+}
+
+const {
+  href,
+  type = 'button',
+  variant = 'primary',
+  size = 'md',
+  class: className = '',
+  target,
+  ariaLabel,
+} = Astro.props;
+
+const variantClasses = {
+  primary: 'bg-cerise text-citron-givre hover:bg-cerise-hover border border-cerise',
+  citron: 'bg-citron-givre text-cerise hover:bg-citron-hover border border-citron-givre',
+  emeraude: 'bg-emeraude text-blanc hover:bg-emeraude-hover border border-emeraude',
+  outline: 'bg-transparent text-cerise border border-filet-fort hover:border-cerise hover:bg-papier-alt',
+  'outline-light': 'bg-transparent text-papier border border-rose-givre/55 hover:bg-cerise-hover',
+  ghost: 'bg-transparent text-cerise hover:underline underline-offset-4 border border-transparent px-0',
+};
+
+const sizeClasses = {
+  sm: 'px-3.5 py-2 text-xs',
+  md: 'px-5 py-2.5 text-sm',
+  lg: 'px-6 py-3.5 text-sm',
+};
+
+const classes = [
+  'inline-flex items-center justify-center gap-2 font-semibold tracking-[0.01em] transition-colors duration-150 whitespace-nowrap cursor-pointer',
+  variantClasses[variant],
+  variant !== 'ghost' ? sizeClasses[size] : 'text-sm py-1',
+  className,
+];
+
+const rel = target === '_blank' ? 'noopener noreferrer' : undefined;
+---
+
+{href ? (
+  <a href={href} target={target} rel={rel} aria-label={ariaLabel} class:list={classes}>
+    <slot />
+  </a>
+) : (
+  <button type={type} aria-label={ariaLabel} class:list={classes}>
+    <slot />
+  </button>
+)}

@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from 'astro:content';
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+import { SITE_META } from '../../data/brand';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft && data.lang === 'fr');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const breadcrumbs = [
+  { name: 'Accueil', url: '/' },
+  { name: 'Blog', url: '/blog' },
+  { name: post.data.title, url: `/blog/${post.id}` },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.publishedAt.toISOString(),
+  dateModified: (post.data.updatedAt ?? post.data.publishedAt).toISOString(),
+  inLanguage: 'fr-FR',
+  author: {
+    '@type': 'Person',
+    name: SITE_META.founder,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_META.brandName,
+  },
+};
+---
+
+<EditorialLayout
+  title={post.data.title}
+  description={post.data.description}
+  kicker="Journal BLOOM"
+  publishedAt={post.data.publishedAt}
+  updatedAt={post.data.updatedAt}
+  readingTime={post.data.readingTime}
+  category={post.data.category}
+  tags={post.data.tags}
+  backHref="/blog"
+  backLabel="Tous les articles"
+  breadcrumbs={breadcrumbs}
+  jsonLd={articleSchema}
+>
+  <Content />
+</EditorialLayout>
