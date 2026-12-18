@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /design-system
 
-Sitemap: https://bloom-conseil.fr/sitemap-index.xml
+Sitemap: https://www.bloom-letsgrowth.com/sitemap-index.xml

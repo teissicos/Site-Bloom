@@ -10,5 +10,11 @@
   "assets": {
     "directory": "./dist",
     "html_handling": "drop-trailing-slash"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "www.bloom-letsgrowth.com",
+      "custom_domain": true
+    }
+  ]
 }

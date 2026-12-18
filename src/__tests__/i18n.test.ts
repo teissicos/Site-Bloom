@@ -48,11 +48,11 @@ describe('Site-Bloom i18n parity & helpers', () => {
   });
 
   it('resolves locale from URLs properly', () => {
-    expect(getLocaleFromUrl(new URL('https://bloom-conseil.fr/'))).toBe('fr');
-    expect(getLocaleFromUrl(new URL('https://bloom-conseil.fr/methode'))).toBe('fr');
-    expect(getLocaleFromUrl(new URL('https://bloom-conseil.fr/en'))).toBe('en');
-    expect(getLocaleFromUrl(new URL('https://bloom-conseil.fr/en/blog'))).toBe('en');
-    expect(getLocaleFromUrl(new URL('https://bloom-conseil.fr/entreprise'))).toBe('fr');
+    expect(getLocaleFromUrl(new URL('https://www.bloom-letsgrowth.com/'))).toBe('fr');
+    expect(getLocaleFromUrl(new URL('https://www.bloom-letsgrowth.com/methode'))).toBe('fr');
+    expect(getLocaleFromUrl(new URL('https://www.bloom-letsgrowth.com/en'))).toBe('en');
+    expect(getLocaleFromUrl(new URL('https://www.bloom-letsgrowth.com/en/blog'))).toBe('en');
+    expect(getLocaleFromUrl(new URL('https://www.bloom-letsgrowth.com/entreprise'))).toBe('fr');
   });
 
   it('returns the right dictionary and formats dates per locale', () => {

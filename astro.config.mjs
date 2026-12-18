@@ -4,7 +4,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-const siteUrl = process.env.SITE_URL || 'https://bloom-conseil.fr';
+const siteUrl = process.env.SITE_URL || 'https://www.bloom-letsgrowth.com';
 
 // https://astro.build/config
 export default defineConfig({

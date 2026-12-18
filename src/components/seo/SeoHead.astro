@@ -39,7 +39,7 @@ const {
   jsonLd,
 } = Astro.props;
 
-const siteBase = Astro.site ?? new URL('https://bloom-conseil.fr');
+const siteBase = Astro.site ?? new URL('https://www.bloom-letsgrowth.com');
 const canonicalUrl = canonical
   ? new URL(canonical, siteBase).toString()
   : new URL(Astro.url.pathname, siteBase).toString();
